@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 806
-WaitTime: 814
+TotalTime: 1028
+WaitTime: 1038
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -88,20 +88,20 @@ PASS: python3 ci/ui.py exists text:Morning Show 15
 PASS: python3 ci/ui.py exists text:Smart playlists (AI) 5
 PASS: python3 ci/ui.py exists text:Analyze my music 5
 music before the analysis: state=3
---------- beginning of main
 --------- beginning of system
+--------- beginning of main
+11-29 12:26:59.997  8632  9476 I SoundAI : whisper model loaded (32152673 bytes)
+11-29 12:26:59.997  8632  9476 I SoundAI : models: yamnet=true whisper=true in 304 ms
+11-29 12:27:27.817  8632  9476 I SoundAI : result: Aurora Lights | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.95),Telephone(0.38),Busy signal(0.24),Dial tone(0.19),Alarm(0.08),Chirp tone(0.02) | 27817 ms
 --------- beginning of kernel
-11-29 12:09:43.219  8882  9727 I SoundAI : whisper model loaded (32152673 bytes)
-11-29 12:09:43.219  8882  9727 I SoundAI : models: yamnet=true whisper=true in 156 ms
-11-29 12:09:44.403  8882  9727 I SoundAI : result: Aurora Lights | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.95),Telephone(0.38),Busy signal(0.24),Dial tone(0.19),Alarm(0.08),Chirp tone(0.02) | 1181 ms
-11-29 12:09:45.415  8882  9727 I SoundAI : result: Desert Wind | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(1.00),Harmonic(0.02),Chirp tone(0.01),Musical instrument(0.00),Music(0.00),Synthesizer(0.00) | 1010 ms
-11-29 12:09:54.445  8882  9727 I SoundAI : result: Morning Show | frames=40 vocal=0.15 speech=0.50 lang=en(0.94),sv(0.01),th(0.01) groups=[lang:en, sound:speech] top=Music(0.27),Speech(0.12),Synthesizer(0.10),Keyboard (musical)(0.08),Sine wave(0.07),Electric piano(0.03) | 9027 ms
-11-29 12:10:03.173  8882  9727 I SoundAI : result: برنامج الصباح | frames=40 vocal=0.17 speech=0.29 lang=ar(0.98),en(0.01),fr(0.01) groups=[lang:ar, sound:vocals] top=Music(0.24),Speech(0.13),Synthesizer(0.10),Keyboard (musical)(0.10),Sine wave(0.07),Musical instrument(0.04) | 8725 ms
-11-29 12:10:04.115  8882  9727 I SoundAI : result: ليالي مسقط | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.98),Telephone(0.04),Dial tone(0.02),Busy signal(0.01),Alarm(0.01),Harmonic(0.00) | 940 ms
-11-29 12:10:04.115  8882  9727 I SoundAI : analysis done: 5/5 in 21 s
+11-29 12:27:53.165  8632  9476 I SoundAI : result: Desert Wind | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(1.00),Harmonic(0.02),Chirp tone(0.01),Musical instrument(0.00),Music(0.00),Synthesizer(0.00) | 25346 ms
+11-29 12:28:16.670  8632  9476 I SoundAI : result: Morning Show | frames=40 vocal=0.15 speech=0.50 lang=en(0.94),sv(0.01),th(0.01) groups=[lang:en, sound:speech] top=Music(0.27),Speech(0.12),Synthesizer(0.10),Keyboard (musical)(0.08),Sine wave(0.07),Electric piano(0.03) | 23503 ms
+11-29 12:28:42.026  8632  9476 I SoundAI : result: برنامج الصباح | frames=40 vocal=0.17 speech=0.29 lang=ar(0.98),en(0.01),fr(0.01) groups=[lang:ar, sound:vocals] top=Music(0.24),Speech(0.13),Synthesizer(0.10),Keyboard (musical)(0.10),Sine wave(0.07),Musical instrument(0.04) | 25354 ms
+11-29 12:29:06.313  8632  9476 I SoundAI : result: ليالي مسقط | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.98),Telephone(0.04),Dial tone(0.02),Busy signal(0.01),Alarm(0.01),Harmonic(0.00) | 24285 ms
+11-29 12:29:06.314  8632  9476 I SoundAI : analysis done: 5/5 in 126 s
 PASS: grep -qE analysis done: ([0-9]+)/\1  ci-out/ai_log.txt
 == music keeps playing and keeps its notification after the AI analysis
-PASS: test 3 = 3
+FAIL: test 2 = 3 ::  
 PASS: sh -c adb shell dumpsys notification --noredact | grep -E 'pkg=com.demerdash.soundplayer.* id=7 ' | grep -q .
 PASS: grep -q models: yamnet=true whisper=true ci-out/ai_log.txt
 PASS: grep -qE result: Morning Show .*groups=\[lang:en ci-out/ai_log.txt
@@ -119,17 +119,17 @@ PASS: python3 ci/ui.py exists text:Morning Show 5
 PASS: python3 ci/ui.py exists text:Save as playlist 5
 == playback robustness
 PASS: test 3 = 3
-wake locks while playing: 18
-PASS: test 18 -ge 1
+wake locks while playing: 1
+PASS: test 1 -ge 1
 media server killed: before [metadata: size=9, description=Morning Show @ 0
-0] after [metadata: size=9, description=Morning Show @ 1871
+0] after [metadata: size=9, description=Morning Show @ 0
 0] state=3
-11-29 12:11:19.730  8882  8882 W PlaybackService: recovering song after error 100 at 1871 ms (try 1)
+11-29 12:30:22.597  8632  8632 W PlaybackService: recovering song after error 100 at 0 ms (try 1)
 PASS: test 3 = 3
 PASS: test metadata: size=9, description=Morning Show = metadata: size=9, description=Morning Show
-FAIL: test 1871 -ge 3000 ::  
-wake locks after pause: 18
-FAIL: test 18 = 0 ::  
+FAIL: test 0 -ge 1000 ::  
+wake locks after pause: 0
+PASS: test 0 = 0
 == crash check
 PASS: no crashes / ANRs
 FAILURES: 2
