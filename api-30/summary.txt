@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 820
-WaitTime: 828
+TotalTime: 902
+WaitTime: 914
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -46,19 +46,19 @@ PASS: tab order
 == multi-select songs -> add to new playlist
 PASS: python3 ci/ui.py exists text:3 selected 5
 PASS: python3 ci/ui.py exists text:Shuffle all 5
-FAIL: python3 ci/ui.py exists text:RoadTrip 5 :: NOT FOUND: text:RoadTrip 
+PASS: python3 ci/ui.py exists text:RoadTrip 5
 PASS: python3 ci/ui.py exists contains:3 songs 5
-FAIL: python3 ci/ui.py exists text:Ocean Drive 5 :: NOT FOUND: text:Ocean Drive 
+PASS: python3 ci/ui.py exists text:Ocean Drive 5
 == sort inside a playlist (Artist) and it is remembered
-FAIL: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights :: NOT FOUND: text:Ocean Drive 
-FAIL: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights :: NOT FOUND: text:Ocean Drive 
-FAIL: python3 ci/ui.py exists id:detail_sort 3 :: NOT FOUND: id:detail_sort 
+PASS: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights
+PASS: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights
+PASS: python3 ci/ui.py exists id:detail_sort 3
 == multi-select remove from playlist
-FAIL: python3 ci/ui.py exists contains:1 song 5 :: NOT FOUND: contains:1 song 
-FAIL: python3 ci/ui.py exists id:btn_sort 3 :: NOT FOUND: id:btn_sort 
+PASS: python3 ci/ui.py exists contains:1 song 5
+PASS: python3 ci/ui.py exists id:btn_sort 3
 == settings + light theme
 == background playback
-FAIL: test  = 3 ::  
+PASS: test 3 = 3
 == volume up + down together = pause / resume (inside the app)
 PASS: test 3 = 3
 state=2  -> 
@@ -74,16 +74,16 @@ state after physical Vol+/Vol- on home screen: 3 ( -> )
 FAIL: test 3 = 2 ::  
 PASS: test 3 = 3
 == shuffle stays on until changed (also after closing the app)
-FAIL: test Shuffle off = Shuffle on ::  
-after restart + tapping a song: Shuffle off
-FAIL: test Shuffle off = Shuffle on ::  
-FAIL: test Shuffle on = Shuffle off ::  
-FAIL: test Shuffle on = Shuffle off ::  
+PASS: test Shuffle on = Shuffle on
+after restart + tapping a song: Shuffle on
+PASS: test Shuffle on = Shuffle on
+PASS: test Shuffle off = Shuffle off
+PASS: test Shuffle off = Shuffle off
 == multi-select delete from device
-FAIL: python3 ci/ui.py exists text:2 selected 5 :: NOT FOUND: text:2 selected 
+PASS: python3 ci/ui.py exists text:2 selected 5
 PASS: deleted songs gone from library
-FAIL: python3 ci/ui.py exists text:Aurora Lights 5 :: NOT FOUND: text:Aurora Lights 
-FAIL: python3 ci/ui.py exists text:3 songs 5 :: NOT FOUND: text:3 songs 
+PASS: python3 ci/ui.py exists text:Aurora Lights 5
+PASS: python3 ci/ui.py exists text:3 songs 5
 == crash check
 PASS: no crashes / ANRs
-FAILURES: 16
+FAILURES: 1

@@ -1,200 +1,200 @@
-11-29 09:28:00.657  1729  5910 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/05 Green Valley.ogg
-11-29 09:28:02.668   723   723 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
-11-29 09:28:02.668   723   723 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
-11-29 09:28:02.668   723   723 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=7378, buffered position=0, speed=0.0, updated=456194, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:02.668   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
-11-29 09:28:02.668   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
-11-29 09:28:02.668   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
-11-29 09:28:02.668   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
-11-29 09:28:02.669   723   723 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
-11-29 09:28:02.669   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:02.669   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=7378, buffered position=0, speed=0.0, updated=456194, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:03.589   498   529 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.demerdash.soundplayer/.MainActivity} from uid 2000
-11-29 09:28:05.690   498  1870 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=461234, downTime=461234, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:28:05.690   498  1810 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/5768 clientId=android.media.AudioManager@b07adf6com.demerdash.soundplayer.playback.PlaybackService$11@b8a35f7 callingPack=com.demerdash.soundplayer req=1 flags=0x0 sdk=35
-11-29 09:28:05.692   723   723 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 1
-11-29 09:28:05.692   723   723 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: com.demerdash.soundplayer
-11-29 09:28:05.692   723   723 D AvrcpMediaPlayerList: Already have a controller for the player: com.demerdash.soundplayer, updating instead
-11-29 09:28:05.693   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:05.693   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=7378, buffered position=0, speed=0.0, updated=456194, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:05.698   498  1810 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=461234, downTime=461234, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:28:05.698   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=3, position=7378, buffered position=0, speed=1.0, updated=461244, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:05.899   498   498 D NotificationService: 0|com.demerdash.soundplayer|7|null|10167: granting content://settings/system/notification_sound
-11-29 09:28:05.899   498   498 D NotificationService: 0|com.demerdash.soundplayer|7|null|10167: granting content://settings/system/notification_sound
-11-29 09:28:05.907   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:05.914   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:05.915   731   731 D MediaResumeListener: Checking for service component for com.demerdash.soundplayer
-11-29 09:28:07.699   723   723 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
-11-29 09:28:07.700   723   723 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
-11-29 09:28:07.700   723   723 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=9381, buffered position=0, speed=1.0, updated=463247, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:07.700   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
-11-29 09:28:07.700   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
-11-29 09:28:07.700   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
-11-29 09:28:07.700   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
-11-29 09:28:07.700   723   723 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
-11-29 09:28:07.700   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:07.700   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=9381, buffered position=0, speed=1.0, updated=463247, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:08.434  5768  5768 I VolumeCombo: key 24 dt=-1
-11-29 09:28:08.435   498  1248 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.demerdash.soundplayer, opPkg=com.demerdash.soundplayer, pid=5768, uid=10167, asSystem=true, event=KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_VOLUME_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=463829, downTime=463829, deviceId=-1, source=0x0, displayId=-1 }, stream=-2147483648, musicOnly=false
-11-29 09:28:08.435   498  1248 D MediaSessionService: Adjusting com.demerdash.soundplayer/SoundPlayer (userId=0) by 1. flags=4113, suggestedStream=-2147483648, preferSuggestedStream=false
-11-29 09:28:08.436   498  1248 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.demerdash.soundplayer, opPkg=com.demerdash.soundplayer, pid=5768, uid=10167, asSystem=true, event=KeyEvent { action=ACTION_UP, keyCode=KEYCODE_VOLUME_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=463829, downTime=463829, deviceId=-1, source=0x0, displayId=-1 }, stream=-2147483648, musicOnly=false
-11-29 09:28:08.436   498  1248 D MediaSessionService: Adjusting com.demerdash.soundplayer/SoundPlayer (userId=0) by 0. flags=4116, suggestedStream=-2147483648, preferSuggestedStream=false
-11-29 09:28:08.589  5768  5768 I VolumeCombo: key 25 dt=155
-11-29 09:28:08.591  5768  5768 I VolumeCombo: combo -> toggle play/pause
-11-29 09:28:08.638   498  1160 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/5768 clientId=android.media.AudioManager@b07adf6com.demerdash.soundplayer.playback.PlaybackService$11@b8a35f7
-11-29 09:28:08.640   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=8807, buffered position=0, speed=0.0, updated=464186, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:09.007   731   731 V MediaTimeout: schedule timeout for 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:09.022   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:09.044   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:09.124   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=9224, buffered position=0, speed=0.0, updated=464669, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:11.131   723   723 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
-11-29 09:28:11.131   723   723 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
-11-29 09:28:11.131   723   723 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=9224, buffered position=0, speed=0.0, updated=464669, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:11.131   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
-11-29 09:28:11.131   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
-11-29 09:28:11.131   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
-11-29 09:28:11.131   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
-11-29 09:28:11.132   723   723 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
-11-29 09:28:11.132   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:11.132   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=9224, buffered position=0, speed=0.0, updated=464669, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:11.424  5768  5768 I VolumeCombo: key 25 dt=-1
-11-29 09:28:11.425   498  1869 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.demerdash.soundplayer, opPkg=com.demerdash.soundplayer, pid=5768, uid=10167, asSystem=true, event=KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_VOLUME_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=466820, downTime=466820, deviceId=-1, source=0x0, displayId=-1 }, stream=-2147483648, musicOnly=false
-11-29 09:28:11.425   498  1869 D MediaSessionService: dispatchVolumeKeyEvent, pkg=com.demerdash.soundplayer, opPkg=com.demerdash.soundplayer, pid=5768, uid=10167, asSystem=true, event=KeyEvent { action=ACTION_UP, keyCode=KEYCODE_VOLUME_DOWN, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=466820, downTime=466820, deviceId=-1, source=0x0, displayId=-1 }, stream=-2147483648, musicOnly=false
-11-29 09:28:11.576  5768  5768 I VolumeCombo: key 24 dt=153
-11-29 09:28:11.580  5768  5768 I VolumeCombo: combo -> toggle play/pause
-11-29 09:28:11.580   498  1167 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/5768 clientId=android.media.AudioManager@b07adf6com.demerdash.soundplayer.playback.PlaybackService$11@b8a35f7 callingPack=com.demerdash.soundplayer req=1 flags=0x0 sdk=35
-11-29 09:28:11.587   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=3, position=9413, buffered position=0, speed=1.0, updated=467133, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:11.593   731   731 V MediaTimeout: media timeout cancelled for  0|com.demerdash.soundplayer|7|null|10167, reason: playback started - PlaybackState {state=3, position=9413, buffered position=0, speed=1.0, updated=467133, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}, 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:11.795   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:11.795   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:11.812   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:11.812   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:13.597   723   723 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
-11-29 09:28:13.597   723   723 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
-11-29 09:28:13.598   723   723 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=11424, buffered position=0, speed=1.0, updated=469144, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:13.598   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
-11-29 09:28:13.598   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
-11-29 09:28:13.598   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
-11-29 09:28:13.598   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
-11-29 09:28:13.630   723   723 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
-11-29 09:28:13.630   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:13.630   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=11457, buffered position=0, speed=1.0, updated=469177, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:14.074  5768  5768 I VolumeKeyService: connected, filter flags=32
-11-29 09:28:27.358   498   877 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.demerdash.soundplayer/.MainActivity} from uid 2000
-11-29 09:28:27.577   498   540 D ArtManagerInternalImpl: /data/misc/iorapd/com.demerdash.soundplayer/4/com.demerdash.soundplayer.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-11-29 09:28:39.685   498  1869 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=495230, downTime=495230, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:28:39.686   498  1869 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/5768 clientId=android.media.AudioManager@b07adf6com.demerdash.soundplayer.playback.PlaybackService$11@b8a35f7
-11-29 09:28:39.687   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37353, buffered position=0, speed=0.0, updated=495233, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:39.691   731   731 V MediaTimeout: schedule timeout for 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:39.692   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:39.692   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:39.694   498  1870 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=495230, downTime=495230, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:28:39.895   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:39.896   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:28:39.940   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=495486, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:41.950   723   723 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
-11-29 09:28:41.950   723   723 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
-11-29 09:28:41.950   723   723 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=495486, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:41.950   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
-11-29 09:28:41.950   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
-11-29 09:28:41.950   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
-11-29 09:28:41.950   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
-11-29 09:28:41.951   723   723 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
-11-29 09:28:41.951   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:41.951   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=495486, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:42.144   498  1248 I ActivityManager: Force stopping com.demerdash.soundplayer appid=10167 user=0: from pid 9550
-11-29 09:28:42.144   498  1248 I ActivityManager: Killing 5768:com.demerdash.soundplayer/u0a167 (adj 0): stop com.demerdash.soundplayer due to from pid 9550
-11-29 09:28:42.145   498  1248 W ActivityTaskManager: Force removing ActivityRecord{5d92295 u0 com.demerdash.soundplayer/.MainActivity t10 f}}: app died, no saved state
-11-29 09:28:42.159   723   723 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: packageName=com.demerdash.soundplayer
-11-29 09:28:42.159   723   723 W AvrcpMediaPlayerList: com.demerdash.soundplayer is already the active player
-11-29 09:28:42.159   723   723 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 0
-11-29 09:28:42.159   723   723 W AvrcpMediaPlayerWrapper: The session was destroyed com.demerdash.soundplayer
-11-29 09:28:42.159   723   723 D AvrcpMediaPlayerList: sessionUpdatedCallback(): packageName: com.demerdash.soundplayer
-11-29 09:28:42.159   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:42.159   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=null
-11-29 09:28:42.159   723   723 D AvrcpMediaPlayerList: Removing media player com.demerdash.soundplayer
-11-29 09:28:42.159   723   723 D AvrcpMediaPlayerList: com.demerdash.soundplayer doesn't have a browse service. Recycle player ID.
-11-29 09:28:44.199   498  1810 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.demerdash.soundplayer/.MainActivity} from uid 2000
-11-29 09:28:44.256   498   542 I ActivityManager: Start proc 9565:com.demerdash.soundplayer/u0a167 for pre-top-activity {com.demerdash.soundplayer/com.demerdash.soundplayer.MainActivity}
-11-29 09:28:44.887   498   540 D ArtManagerInternalImpl: /data/misc/iorapd/com.demerdash.soundplayer/4/com.demerdash.soundplayer.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-11-29 09:28:44.888   498   540 I ActivityTaskManager: Displayed com.demerdash.soundplayer/.MainActivity: +680ms
-11-29 09:28:44.888   498   529 D MediaSessionService: Media button session is changed to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:28:44.893   723   723 W AvrcpMediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
-11-29 09:28:44.893   723   723 I AvrcpMediaPlayerList: Adding wrapped media player: com.demerdash.soundplayer at key: 1
-11-29 09:28:44.893   723   723 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: token=com.demerdash.soundplayer
-11-29 09:28:44.893   723   723 D AvrcpMediaPlayerList: setActivePlayer(): setting player to com.demerdash.soundplayer
-11-29 09:28:44.900   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:44.900   723   723 I AvrcpMediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
-11-29 09:28:44.900   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=null
-11-29 09:28:44.901   723   723 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 0
-11-29 09:28:44.902   296   296 I EffectsFactory: EffectCreate() create_effect
-11-29 09:28:44.907   296   296 I EffectsFactory: EffectCreate() create_effect
-11-29 09:28:44.908   296  8605 I EffectsFactory: EffectCreate() create_effect
-11-29 09:28:44.909   296  8605 I EffectsFactory: EffectCreate() create_effect
-11-29 09:28:44.916  5795  5795 V MusicFXControlPanelReceiver: Package name: com.demerdash.soundplayer
-11-29 09:28:44.916  5795  5795 V MusicFXControlPanelEffect: openSession(android.app.ReceiverRestrictedContext@e2700e1, com.demerdash.soundplayer, 81)
-11-29 09:28:44.926  5795  5795 V MusicFXControlPanelReceiver: Package name: com.demerdash.soundplayer
-11-29 09:28:44.926  5795  5795 V MusicFXControlPanelEffect: openSession(android.app.ReceiverRestrictedContext@e2700e1, com.demerdash.soundplayer, 81)
-11-29 09:28:44.930   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=500473, actions=7991, custom actions=[], active item id=-1, error=null}
-11-29 09:28:44.931   723   723 V AvrcpMediaPlayerWrapper: Waiting to send update as controller has no playback state
-11-29 09:28:44.952  1729  5910 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/02 Desert Wind.mp3
-11-29 09:28:44.969   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=500511, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:44.970   723   723 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.demerdash.soundplayer
-11-29 09:28:44.971   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=500512, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:45.021   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=500567, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:45.026  1729  5910 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/05 Green Valley.ogg
-11-29 09:28:47.287   723   723 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
-11-29 09:28:47.287   723   723 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
-11-29 09:28:47.287   723   723 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=500567, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:47.288   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
-11-29 09:28:47.288   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
-11-29 09:28:47.288   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
-11-29 09:28:47.288   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
-11-29 09:28:47.288   723   723 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
-11-29 09:28:47.288   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:28:47.288   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=500567, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:28:49.207   428  9561 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.demerdash.soundplayer/4/com.demerdash.soundplayer.MainActivity/raw_traces/1795944529206944708.perfetto_trace.pb
-11-29 09:29:01.664   498  1810 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=517209, downTime=517209, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:29:01.665   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=517212, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:29:01.665   723   723 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
-11-29 09:29:01.665   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=517212, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
-11-29 09:29:01.666   723   723 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
-11-29 09:29:01.669   498  1810 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=517209, downTime=517209, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:29:01.868   498   498 D NotificationService: 0|com.demerdash.soundplayer|7|null|10167: granting content://settings/system/notification_sound
-11-29 09:29:01.869   498   498 D NotificationService: 0|com.demerdash.soundplayer|7|null|10167: granting content://settings/system/notification_sound
-11-29 09:29:01.874   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:29:01.874   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:29:01.879   731   731 V MediaTimeout: schedule timeout for 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:29:01.879   731   731 D MediaResumeListener: Checking for service component for com.demerdash.soundplayer
-11-29 09:29:05.799   498  1248 I ActivityTaskManager: START u0 {cmp=com.demerdash.soundplayer/.NowPlayingActivity} from uid 10167
-11-29 09:29:05.880  1729  7819 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/02 Desert Wind.mp3
-11-29 09:29:06.172   498   540 I ActivityTaskManager: Displayed com.demerdash.soundplayer/.NowPlayingActivity: +371ms
-11-29 09:29:10.033  9565  9565 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-11-29 09:29:10.033  9565  9565 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-11-29 09:29:10.033  9565  9565 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-11-29 09:29:10.033  9565  9565 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-11-29 09:29:10.037  1729  7819 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/03 Muscat Nights.mp3
-11-29 09:29:10.049   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=525595, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
-11-29 09:29:10.054   723   723 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.demerdash.soundplayer
-11-29 09:29:12.056   723   723 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
-11-29 09:29:12.057   723   723 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
-11-29 09:29:12.057   723   723 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=525595, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
-11-29 09:29:12.057   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/5 }
-11-29 09:29:12.057   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=2/5 }
-11-29 09:29:12.057   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=3/5 }
-11-29 09:29:12.057   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=4/5 }
-11-29 09:29:12.057   723   723 E AvrcpMediaPlayerWrapper:   └ QueueItem(4): { mediaId="NowPlayingId4" title="Aurora Lights" artist="Nova Band" album="" duration=0 trackPosition=5/5 }
-11-29 09:29:12.058   723   723 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
-11-29 09:29:12.058   723   723 D AvrcpMediaPlayerList: sendMediaUpdate
-11-29 09:29:12.058   723   723 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=525595, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
-11-29 09:29:14.832   498   530 I ActivityTaskManager: START u0 {cmp=com.demerdash.soundplayer/.NowPlayingActivity} from uid 10167
-11-29 09:29:14.912  1729  7819 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/02 Desert Wind.mp3
-11-29 09:29:15.030   498   540 I ActivityTaskManager: Displayed com.demerdash.soundplayer/.NowPlayingActivity: +197ms
-11-29 09:29:18.435   498   530 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=533980, downTime=533980, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:29:18.436   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=533982, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
-11-29 09:29:18.436   723   723 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
-11-29 09:29:18.437   723   723 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=37607, buffered position=0, speed=0.0, updated=533983, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
-11-29 09:29:18.437   723   723 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
-11-29 09:29:18.440   498  1810 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=533980, downTime=533980, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
-11-29 09:29:18.645   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
-11-29 09:29:18.645   731   731 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:45:49.511   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=1288, buffered position=0, speed=0.0, updated=386973, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:49.677   492  1609 I ActivityManager: Force stopping com.demerdash.soundplayer appid=10167 user=0: from pid 8828
+11-29 09:45:49.677   492  1609 I ActivityManager: Killing 5562:com.demerdash.soundplayer/u0a167 (adj 0): stop com.demerdash.soundplayer due to from pid 8828
+11-29 09:45:49.681   492  1609 W ActivityTaskManager: Force removing ActivityRecord{3aec264 u0 com.demerdash.soundplayer/.MainActivity t9 f}}: app died, no saved state
+11-29 09:45:49.708   690   690 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: packageName=com.demerdash.soundplayer
+11-29 09:45:49.708   690   690 W AvrcpMediaPlayerList: com.demerdash.soundplayer is already the active player
+11-29 09:45:49.710   690   690 W AvrcpMediaPlayerWrapper: The session was destroyed com.demerdash.soundplayer
+11-29 09:45:49.710   690   690 D AvrcpMediaPlayerList: sessionUpdatedCallback(): packageName: com.demerdash.soundplayer
+11-29 09:45:49.710   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:45:49.711   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=null
+11-29 09:45:49.711   690   690 D AvrcpMediaPlayerList: Removing media player com.demerdash.soundplayer
+11-29 09:45:49.711   690   690 D AvrcpMediaPlayerList: com.demerdash.soundplayer doesn't have a browse service. Recycle player ID.
+11-29 09:45:49.742   690   690 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+11-29 09:45:51.752   492  1539 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.demerdash.soundplayer/.MainActivity} from uid 0
+11-29 09:45:51.813   492   532 I ActivityManager: Start proc 8846:com.demerdash.soundplayer/u0a167 for pre-top-activity {com.demerdash.soundplayer/com.demerdash.soundplayer.MainActivity}
+11-29 09:45:52.447   492   530 D ArtManagerInternalImpl: /data/misc/iorapd/com.demerdash.soundplayer/4/com.demerdash.soundplayer.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 09:45:52.472   492   530 I ActivityTaskManager: Displayed com.demerdash.soundplayer/.MainActivity: +693ms
+11-29 09:45:52.477   492  1340 D MediaSessionService: Media button session is changed to com.demerdash.soundplayer/SoundPlayer (userId=0)
+11-29 09:45:52.478   690   690 W AvrcpMediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+11-29 09:45:52.481   690   690 I AvrcpMediaPlayerList: Adding wrapped media player: com.demerdash.soundplayer at key: 1
+11-29 09:45:52.481   690   690 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: token=com.demerdash.soundplayer
+11-29 09:45:52.485   293  8833 I EffectsFactory: EffectCreate() create_effect
+11-29 09:45:52.486   690   690 D AvrcpMediaPlayerList: setActivePlayer(): setting player to com.demerdash.soundplayer
+11-29 09:45:52.488   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:45:52.488   690   690 I AvrcpMediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+11-29 09:45:52.488   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=null
+11-29 09:45:52.488   690   690 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+11-29 09:45:52.493   293  8833 I EffectsFactory: EffectCreate() create_effect
+11-29 09:45:52.502   293  8833 I EffectsFactory: EffectCreate() create_effect
+11-29 09:45:52.510  5590  5590 V MusicFXControlPanelReceiver: Package name: com.demerdash.soundplayer
+11-29 09:45:52.510  5590  5590 V MusicFXControlPanelEffect: openSession(android.app.ReceiverRestrictedContext@ea03fd1, com.demerdash.soundplayer, 81)
+11-29 09:45:52.513  5590  5590 V MusicFXControlPanelReceiver: Package name: com.demerdash.soundplayer
+11-29 09:45:52.513  5590  5590 V MusicFXControlPanelEffect: openSession(android.app.ReceiverRestrictedContext@ea03fd1, com.demerdash.soundplayer, 81)
+11-29 09:45:52.523   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=391983, actions=7991, custom actions=[], active item id=-1, error=null}
+11-29 09:45:52.523   690   690 V AvrcpMediaPlayerWrapper: Waiting to send update as controller has no playback state
+11-29 09:45:52.578  1585  8374 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/05 Green Valley.ogg
+11-29 09:45:52.585   690   690 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
+11-29 09:45:52.585   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:45:52.585   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=1288, buffered position=0, speed=0.0, updated=392056, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:52.587   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=1288, buffered position=0, speed=0.0, updated=392056, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:52.587   690   690 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
+11-29 09:45:52.588   690   690 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.demerdash.soundplayer
+11-29 09:45:52.588   690   690 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.demerdash.soundplayer tried to update with no new data
+11-29 09:45:52.588   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=1288, buffered position=0, speed=0.0, updated=392056, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:52.588   690   690 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
+11-29 09:45:52.609  1585  8374 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/05 Green Valley.ogg
+11-29 09:45:52.616  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/04 Ocean Drive.flac
+11-29 09:45:52.692  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/05 Green Valley.ogg
+11-29 09:45:52.710  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/05 Green Valley.ogg
+11-29 09:45:52.961  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/01 Aurora Lights.mp3
+11-29 09:45:52.954   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=1288, buffered position=0, speed=0.0, updated=392424, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:52.962   690   690 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
+11-29 09:45:55.067   690   690 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
+11-29 09:45:55.067   690   690 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Green Valley" artist="Blue Coast" album="Waves" duration=40000 trackPosition=1/5 }
+11-29 09:45:55.068   690   690 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=1288, buffered position=0, speed=0.0, updated=392424, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:55.068   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=1/5 }
+11-29 09:45:55.069   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="Aurora Lights" artist="Nova Band" album="" duration=0 trackPosition=2/5 }
+11-29 09:45:55.069   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId2" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=3/5 }
+11-29 09:45:55.069   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=4/5 }
+11-29 09:45:55.069   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(4): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=5/5 }
+11-29 09:45:55.071   690   690 V AvrcpMediaPlayerWrapper: Trying to update with last sent metadata
+11-29 09:45:55.169  8520  8678 D abkp    : Starting download: https://c.tenor.com/PUFHgVq1fjcAAAAk/im-cold-yellow-shivering-line-effects-around-im-cold-in-blue-letters.gif
+11-29 09:45:55.169  8520  8678 V abkp    : Is http uri, downloading (uri: https://c.tenor.com/PUFHgVq1fjcAAAAk/im-cold-yellow-shivering-line-effects-around-im-cold-in-blue-letters.gif)
+11-29 09:45:56.760   427  8841 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.demerdash.soundplayer/4/com.demerdash.soundplayer.MainActivity/raw_traces/1795945556760484555.perfetto_trace.pb
+11-29 09:45:57.617  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:45:57.617  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:45:57.617  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:45:57.617  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:45:57.621  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:45:57.621  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:45:57.621  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:45:57.621  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:45:57.629  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/01 Aurora Lights.mp3
+11-29 09:45:57.644   690   690 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+11-29 09:45:57.645   690   690 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: com.demerdash.soundplayer
+11-29 09:45:57.645   690   690 D AvrcpMediaPlayerList: Already have a controller for the player: com.demerdash.soundplayer, updating instead
+11-29 09:45:57.674   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:45:57.674   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=0, buffered position=0, speed=0.0, updated=397143, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:57.681   690   690 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.demerdash.soundplayer
+11-29 09:45:57.756   492  1539 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/8846 clientId=android.media.AudioManager@4084d4dcom.demerdash.soundplayer.playback.PlaybackService$11@5a49002 callingPack=com.demerdash.soundplayer req=1 flags=0x0 sdk=35
+11-29 09:45:57.764   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=397234, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:57.803  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/02 Desert Wind.mp3
+11-29 09:45:57.848   492   492 D NotificationService: 0|com.demerdash.soundplayer|7|null|10167: granting content://settings/system/notification_sound
+11-29 09:45:57.849   492   492 D NotificationService: 0|com.demerdash.soundplayer|7|null|10167: granting content://settings/system/notification_sound
+11-29 09:45:57.891   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:45:57.919   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:45:57.949   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:45:57.949   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:45:57.950   697   697 D MediaResumeListener: Checking for service component for com.demerdash.soundplayer
+11-29 09:45:58.331   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:45:58.331   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:45:59.884   690   690 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
+11-29 09:45:59.885   690   690 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Aurora Lights" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=1/5 }
+11-29 09:45:59.885   690   690 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=2122, buffered position=0, speed=1.0, updated=399356, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:45:59.891   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="Aurora Lights" artist="Nova Band" album="" duration=0 trackPosition=1/5 }
+11-29 09:45:59.891   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=2/5 }
+11-29 09:45:59.891   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId2" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/5 }
+11-29 09:45:59.891   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId3" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/5 }
+11-29 09:45:59.891   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(4): { mediaId="NowPlayingId4" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=5/5 }
+11-29 09:45:59.892   690   690 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
+11-29 09:45:59.892   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:45:59.892   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=2129, buffered position=0, speed=1.0, updated=399363, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:02.272   492  2031 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=401673, downTime=401673, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
+11-29 09:46:02.309   492  2035 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/8846 clientId=android.media.AudioManager@4084d4dcom.demerdash.soundplayer.playback.PlaybackService$11@5a49002
+11-29 09:46:02.320   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=2317, buffered position=0, speed=0.0, updated=401783, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:02.338   697   697 V MediaTimeout: schedule timeout for 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:02.353   492  2035 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=401673, downTime=401673, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
+11-29 09:46:02.371   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:02.371   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:02.541   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:02.542   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:02.651   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=2655, buffered position=0, speed=0.0, updated=402122, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:04.662   690   690 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
+11-29 09:46:04.663   690   690 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Aurora Lights" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=1/5 }
+11-29 09:46:04.663   690   690 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=2655, buffered position=0, speed=0.0, updated=402122, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:04.663   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="Aurora Lights" artist="Nova Band" album="" duration=0 trackPosition=1/5 }
+11-29 09:46:04.663   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=2/5 }
+11-29 09:46:04.663   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId2" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/5 }
+11-29 09:46:04.663   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId3" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/5 }
+11-29 09:46:04.663   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(4): { mediaId="NowPlayingId4" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=5/5 }
+11-29 09:46:04.664   690   690 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
+11-29 09:46:04.664   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:46:04.664   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=2655, buffered position=0, speed=0.0, updated=402122, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle on, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:06.554   492  2026 I ActivityTaskManager: START u0 {cmp=com.demerdash.soundplayer/.NowPlayingActivity} from uid 10167
+11-29 09:46:06.669  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/01 Aurora Lights.mp3
+11-29 09:46:06.961   492   530 I ActivityTaskManager: Displayed com.demerdash.soundplayer/.NowPlayingActivity: +406ms
+11-29 09:46:10.839  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:46:10.839  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:46:10.839  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:46:10.839  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:46:10.857  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/02 Desert Wind.mp3
+11-29 09:46:10.866   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=2655, buffered position=0, speed=0.0, updated=410337, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:10.870   690   690 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer tried to update with no new data
+11-29 09:46:10.873   690   690 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.demerdash.soundplayer
+11-29 09:46:12.876   690   690 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
+11-29 09:46:12.877   690   690 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Aurora Lights" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=1/5 }
+11-29 09:46:12.877   690   690 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=2655, buffered position=0, speed=0.0, updated=410337, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:12.877   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="Aurora Lights" artist="Nova Band" album="" duration=0 trackPosition=1/5 }
+11-29 09:46:12.877   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=2/5 }
+11-29 09:46:12.877   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=3/5 }
+11-29 09:46:12.877   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=4/5 }
+11-29 09:46:12.877   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(4): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=5/5 }
+11-29 09:46:12.878   690   690 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
+11-29 09:46:12.878   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:46:12.878   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=2655, buffered position=0, speed=0.0, updated=410337, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=0, error=null}
+11-29 09:46:15.864  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:46:15.864  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:46:15.864  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:46:15.864  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:46:15.867  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:46:15.867  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:46:15.867  8846  8846 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-29 09:46:15.867  8846  8846 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-29 09:46:15.891  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/02 Desert Wind.mp3
+11-29 09:46:15.914   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=3, position=0, buffered position=0, speed=0.0, updated=415384, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:15.918   697   697 V MediaTimeout: media timeout cancelled for  0|com.demerdash.soundplayer|7|null|10167, reason: playback started - PlaybackState {state=3, position=0, buffered position=0, speed=0.0, updated=415384, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}, 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:15.924   690   690 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.demerdash.soundplayer
+11-29 09:46:15.931   492  1209 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/8846 clientId=android.media.AudioManager@4084d4dcom.demerdash.soundplayer.playback.PlaybackService$11@5a49002 callingPack=com.demerdash.soundplayer req=1 flags=0x0 sdk=35
+11-29 09:46:15.939   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=415406, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:15.941  1585  1636 I MediaProvider: Using lower FS for /storage/emulated/0/Music/SoundPlayerTest/05 Green Valley.ogg
+11-29 09:46:16.137   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:16.137   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:16.262   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:16.262   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:16.325   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:16.328   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:16.400   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:16.400   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:17.956   690   690 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
+11-29 09:46:17.970   690   690 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
+11-29 09:46:17.971   690   690 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=2036, buffered position=0, speed=1.0, updated=417442, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:17.972   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
+11-29 09:46:17.972   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
+11-29 09:46:17.972   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
+11-29 09:46:17.972   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
+11-29 09:46:17.972   690   690 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
+11-29 09:46:17.972   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:46:17.972   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=2037, buffered position=0, speed=1.0, updated=417443, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:19.862   492   520 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=419295, downTime=419295, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
+11-29 09:46:19.901   492   520 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/8846 clientId=android.media.AudioManager@4084d4dcom.demerdash.soundplayer.playback.PlaybackService$11@5a49002
+11-29 09:46:19.911   697   697 V MediaTimeout: schedule timeout for 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:19.929   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=1515, buffered position=0, speed=0.0, updated=419373, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:19.964   492  2031 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=419295, downTime=419295, deviceId=-1, source=0x0, displayId=-1 } to com.demerdash.soundplayer/SoundPlayer (userId=0)
+11-29 09:46:19.977   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:19.977   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:20.128   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:20.128   697   697 D InterruptionStateProvider: No alerting: filtered notification: 0|com.demerdash.soundplayer|7|null|10167
+11-29 09:46:20.201   690   690 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.demerdash.soundplayer : PlaybackState {state=2, position=1813, buffered position=0, speed=0.0, updated=419672, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:22.204   690   690 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for com.demerdash.soundplayer
+11-29 09:46:22.204   690   690 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Desert Wind" artist="Nova Band" album="Northern Sky" duration=42057 trackPosition=2/5 }
+11-29 09:46:22.204   690   690 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=2, position=1813, buffered position=0, speed=0.0, updated=419672, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:22.205   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId1" title="Desert Wind" artist="Nova Band" album="" duration=0 trackPosition=1/4 }
+11-29 09:46:22.205   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId2" title="Green Valley" artist="Blue Coast" album="" duration=0 trackPosition=2/4 }
+11-29 09:46:22.205   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId3" title="Ocean Drive" artist="Blue Coast" album="" duration=0 trackPosition=3/4 }
+11-29 09:46:22.205   690   690 E AvrcpMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId4" title="ليالي مسقط" artist="فرقة الخليج" album="" duration=0 trackPosition=4/4 }
+11-29 09:46:22.205   690   690 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.demerdash.soundplayer
+11-29 09:46:22.205   690   690 D AvrcpMediaPlayerList: sendMediaUpdate
+11-29 09:46:22.205   690   690 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=1813, buffered position=0, speed=0.0, updated=419672, actions=7991, custom actions=[Action:mName='Add to favorites, mIcon=2130837535, mExtras=null, Action:mName='Shuffle off, mIcon=2130837569, mExtras=null, Action:mName='Repeat, mIcon=2130837556, mExtras=null], active item id=1, error=null}
+11-29 09:46:39.921  1585  3577 I MediaProvider: Granted permission to 2 items on external to com.demerdash.soundplayer
+11-29 09:46:42.352   492  1783 W NotificationService: Toast already killed. pkg=com.demerdash.soundplayer token=android.os.BinderProxy@1757b2
