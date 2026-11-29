@@ -13,7 +13,7 @@ import android.view.KeyEvent;
  */
 public final class VolumeCombo {
 
-    private static final long WINDOW_MS = 350;
+    private static final long WINDOW_MS = 500;
 
     private int firstKey;
     private long firstTime;
@@ -30,6 +30,7 @@ public final class VolumeCombo {
         }
         if (e.getAction() != KeyEvent.ACTION_DOWN || e.getRepeatCount() > 0) return false;
         long now = e.getEventTime();
+        Log.i("VolumeCombo", "key " + code + " dt=" + (firstKey != 0 ? now - firstTime : -1));
         AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         if (firstKey != 0 && firstKey != code && now - firstTime <= WINDOW_MS) {
             consumingKey = code;
@@ -46,6 +47,7 @@ public final class VolumeCombo {
             } catch (Exception ex) {
                 Log.w("VolumeCombo", "restore volume", ex);
             }
+            Log.i("VolumeCombo", "combo -> toggle play/pause");
             toggle(c);
             return true;
         }

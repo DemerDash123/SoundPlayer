@@ -188,6 +188,7 @@ check test "$(state)" = "3"
 adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 3
 shot resumed
 
+combo() { if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then adb shell input keycombination ${1:-24} ${2:-25}; else adb shell input keyevent ${1:-24} ${2:-25}; fi; }
 shuffle_state() { adb shell dumpsys media_session | grep -oE "Shuffle (on|off)" | head -1; }
 vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE "volume is [0-9]+" | head -1; }
 
@@ -196,22 +197,23 @@ adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2
 adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep 2
 check test "$(state)" = "3"
 V1=$(vol)
-adb shell input keyevent 24 25; sleep 2
+combo 24 25; sleep 2
 echo "state=$(state) $V1 -> $(vol)" | tee -a "$OUT/summary.txt"
 check test "$(state)" = "2"
-adb shell input keyevent 25 24; sleep 2
+combo 25 24; sleep 2
 check test "$(state)" = "3"
 check test "$(vol)" = "$V1"
 
 log "volume up + down from the home screen (accessibility service)"
 adb shell settings put secure enabled_accessibility_services $PKG/$PKG.playback.VolumeKeyService
 adb shell settings put secure accessibility_enabled 1
-sleep 3
+sleep 5
+adb shell dumpsys accessibility | grep -i -A2 "soundplayer" | head -8 | tee -a "$OUT/summary.txt"
 adb shell input keyevent KEYCODE_HOME; sleep 2
-adb shell input keyevent 24 25; sleep 2
+combo 24 25; sleep 2
 echo "state after combo on home screen: $(state)" | tee -a "$OUT/summary.txt"
 check test "$(state)" = "2"
-adb shell input keyevent 24 25; sleep 2
+combo 24 25; sleep 2
 check test "$(state)" = "3"
 adb shell settings put secure enabled_accessibility_services '""'
 
@@ -253,7 +255,7 @@ adb logcat -d > "$OUT/logcat.txt"
 grep -E "FATAL EXCEPTION|ANR in $PKG|AndroidRuntime" "$OUT/logcat.txt" > "$OUT/crashes.txt"
 if grep -q "$PKG" "$OUT/crashes.txt" || grep -q "FATAL EXCEPTION" "$OUT/crashes.txt"; then fail "app crashed (see crashes.txt)"; cat "$OUT/crashes.txt"; else pass "no crashes / ANRs"; fi
 adb shell run-as $PKG cat files/last_crash.txt > "$OUT/last_crash.txt" 2>/dev/null
-grep -iE "soundplayer|MediaPlayer|PlaybackService|Effects" "$OUT/logcat.txt" | grep -vE "^\s*$" | tail -200 > "$OUT/app_log.txt"
+grep -iE "soundplayer|MediaPlayer|PlaybackService|Effects|VolumeCombo|VolumeKeyService" "$OUT/logcat.txt" | grep -vE "^\s*$" | tail -200 > "$OUT/app_log.txt"
 
 echo "FAILURES: $FAILS" | tee -a "$OUT/summary.txt"
 exit $FAILS

@@ -24,6 +24,12 @@ public final class VolumeKeyService extends AccessibilityService {
     }
 
     @Override
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        android.util.Log.i("VolumeKeyService", "connected, filter flags=" + getServiceInfo().flags);
+    }
+
+    @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
     }
 
