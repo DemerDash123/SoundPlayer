@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 1022
-WaitTime: 1039
+TotalTime: 741
+WaitTime: 745
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -49,11 +49,32 @@ PASS: python3 ci/ui.py exists text:Shuffle all 5
 PASS: python3 ci/ui.py exists text:RoadTrip 5
 PASS: python3 ci/ui.py exists contains:3 songs 5
 PASS: python3 ci/ui.py exists text:Ocean Drive 5
+== sort inside a playlist (Artist) and it is remembered
+PASS: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights
+PASS: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights
+PASS: python3 ci/ui.py exists id:detail_sort 3
 == multi-select remove from playlist
 PASS: python3 ci/ui.py exists contains:1 song 5
+PASS: python3 ci/ui.py exists id:btn_sort 3
 == settings + light theme
 == background playback
 PASS: test 3 = 3
+== volume up + down together = pause / resume (inside the app)
+PASS: test 3 = 3
+state=3  -> 
+FAIL: test 3 = 2 ::  
+FAIL: test 2 = 3 ::  
+PASS: test  = 
+== volume up + down from the home screen (accessibility service)
+state after combo on home screen: 2
+PASS: test 2 = 2
+FAIL: test 2 = 3 ::  
+== shuffle stays on until changed (also after closing the app)
+PASS: test Shuffle on = Shuffle on
+after restart + tapping a song: Shuffle on
+PASS: test Shuffle on = Shuffle on
+PASS: test Shuffle off = Shuffle off
+PASS: test Shuffle off = Shuffle off
 == multi-select delete from device
 PASS: python3 ci/ui.py exists text:2 selected 5
 PASS: deleted songs gone from library
@@ -61,4 +82,4 @@ PASS: python3 ci/ui.py exists text:Aurora Lights 5
 PASS: python3 ci/ui.py exists text:3 songs 5
 == crash check
 PASS: no crashes / ANRs
-FAILURES: 0
+FAILURES: 3
