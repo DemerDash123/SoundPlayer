@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 738
-WaitTime: 740
+TotalTime: 830
+WaitTime: 835
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -71,9 +71,9 @@ PASS: test volume is 5 = volume is 5
      Binding services:{}
      Crashed services:{}
 --
-[com.android.launcher3][com.demerdash.soundplayer][com.android.launcher3][com.demerdash.soundplayer][com.android.inputmethod.latin][com.demerdash.soundplayer][com.android.systemui][com.android.launcher3]}]
+[com.demerdash.soundplayer][com.android.inputmethod.latin][com.demerdash.soundplayer][com.android.systemui][com.android.launcher3][com.demerdash.soundplayer][com.android.launcher3][com.android.launcher3]}]
 
-Window attributes:[{608=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 609=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 610=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 611=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}, 612=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 614=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 615=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 616=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 617=AccessibilityWindowAttributes{mAccessibilityWindowTitle=SoundPlayermLocales=[en_US]}}]
+Window attributes:[{608=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}, 609=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 610=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 611=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 612=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 613=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 614=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 616=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 617=AccessibilityWindowAttributes{mAccessibilityWindowTitle=SoundPlayermLocales=[en_US]}}]
 state after physical Vol+/Vol- on home screen: 3 (volume is 5 -> volume is 5)
 FAIL: test 3 = 2 ::  
 PASS: test 3 = 3
