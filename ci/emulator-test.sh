@@ -190,12 +190,14 @@ shot resumed
 
 combo() { if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then adb shell input keycombination ${1:-24} ${2:-25}; else adb shell input keyevent ${1:-24} ${2:-25}; fi; }
 # Physical volume buttons (emulator hardware events reach accessibility services; shell-injected keys don't)
+# Real kernel input events (like the phone's physical buttons): these reach accessibility services,
+# shell-injected keys do not. Needs root, which emulator images (non-Play) allow.
 hwcombo() {
-  adb emu event send EV_KEY:115:1 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
-  adb emu event send EV_KEY:114:1 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
-  sleep 0.15
-  adb emu event send EV_KEY:114:0 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
-  adb emu event send EV_KEY:115:0 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
+  local dev
+  dev=$(adb shell getevent -lp 2>/dev/null | tr -d '\r' | awk '/^add device/{d=$4} /KEY_VOLUMEUP/{print d; exit}')
+  echo "volume key device: ${dev:-none}" >> "$OUT/emu.txt"
+  [ -n "$dev" ] || return 1
+  adb shell "sendevent $dev 1 115 1; sendevent $dev 0 0 0; sendevent $dev 1 114 1; sendevent $dev 0 0 0; sleep 0.1; sendevent $dev 1 114 0; sendevent $dev 0 0 0; sendevent $dev 1 115 0; sendevent $dev 0 0 0"
 }
 shuffle_state() { adb shell dumpsys media_session | grep -oE "Shuffle (on|off)" | head -1; }
 vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE "volume is [0-9]+" | head -1; }
@@ -218,8 +220,8 @@ adb shell settings put secure accessibility_enabled 1
 sleep 5
 adb shell dumpsys accessibility | grep -i -A2 "soundplayer" | head -8 | tee -a "$OUT/summary.txt"
 adb shell input keyevent KEYCODE_HOME; sleep 2
+adb root > /dev/null 2>&1; sleep 3; adb wait-for-device
 V1=$(vol)
-(adb shell timeout 8 getevent -lt > "$OUT/getevent.txt" 2>&1 &) ; sleep 1
 hwcombo; sleep 2
 echo "state after physical Vol+/Vol- on home screen: $(state) ($V1 -> $(vol))" | tee -a "$OUT/summary.txt"
 check test "$(state)" = "2"
