@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 741
-WaitTime: 745
+TotalTime: 566
+WaitTime: 570
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -61,14 +61,18 @@ PASS: python3 ci/ui.py exists id:btn_sort 3
 PASS: test 3 = 3
 == volume up + down together = pause / resume (inside the app)
 PASS: test 3 = 3
-state=3  -> 
-FAIL: test 3 = 2 ::  
-FAIL: test 2 = 3 ::  
+state=2  -> 
+PASS: test 2 = 2
+PASS: test 3 = 3
 PASS: test  = 
 == volume up + down from the home screen (accessibility service)
-state after combo on home screen: 2
-PASS: test 2 = 2
-FAIL: test 2 = 3 ::  
+     Bound services:{Service[label=SoundPlayer volume butt…, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=TYPE_ANNOUNCEMENT, notificationTimeout=1000, requestA11yBtn=false]}
+     Enabled services:{{com.demerdash.soundplayer/com.demerdash.soundplayer.playback.VolumeKeyService}}
+     Binding services:{}
+     Crashed services:{}]
+state after combo on home screen: 3
+FAIL: test 3 = 2 ::  
+PASS: test 3 = 3
 == shuffle stays on until changed (also after closing the app)
 PASS: test Shuffle on = Shuffle on
 after restart + tapping a song: Shuffle on
@@ -82,4 +86,4 @@ PASS: python3 ci/ui.py exists text:Aurora Lights 5
 PASS: python3 ci/ui.py exists text:3 songs 5
 == crash check
 PASS: no crashes / ANRs
-FAILURES: 3
+FAILURES: 1
