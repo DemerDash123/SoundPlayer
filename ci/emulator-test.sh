@@ -191,11 +191,11 @@ shot resumed
 combo() { if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then adb shell input keycombination ${1:-24} ${2:-25}; else adb shell input keyevent ${1:-24} ${2:-25}; fi; }
 # Physical volume buttons (emulator hardware events reach accessibility services; shell-injected keys don't)
 hwcombo() {
-  adb emu event send EV_KEY:KEY_VOLUMEUP:1 EV_SYN:SYN_REPORT:0 > /dev/null
-  adb emu event send EV_KEY:KEY_VOLUMEDOWN:1 EV_SYN:SYN_REPORT:0 > /dev/null
+  adb emu event send EV_KEY:115:1 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
+  adb emu event send EV_KEY:114:1 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
   sleep 0.15
-  adb emu event send EV_KEY:KEY_VOLUMEDOWN:0 EV_SYN:SYN_REPORT:0 > /dev/null
-  adb emu event send EV_KEY:KEY_VOLUMEUP:0 EV_SYN:SYN_REPORT:0 > /dev/null
+  adb emu event send EV_KEY:114:0 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
+  adb emu event send EV_KEY:115:0 EV_SYN:0:0 2>&1 | tr -d '\r' | head -2 >> "$OUT/emu.txt"
 }
 shuffle_state() { adb shell dumpsys media_session | grep -oE "Shuffle (on|off)" | head -1; }
 vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE "volume is [0-9]+" | head -1; }
@@ -219,6 +219,7 @@ sleep 5
 adb shell dumpsys accessibility | grep -i -A2 "soundplayer" | head -8 | tee -a "$OUT/summary.txt"
 adb shell input keyevent KEYCODE_HOME; sleep 2
 V1=$(vol)
+(adb shell timeout 8 getevent -lt > "$OUT/getevent.txt" 2>&1 &) ; sleep 1
 hwcombo; sleep 2
 echo "state after physical Vol+/Vol- on home screen: $(state) ($V1 -> $(vol))" | tee -a "$OUT/summary.txt"
 check test "$(state)" = "2"
