@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 566
-WaitTime: 570
+TotalTime: 877
+WaitTime: 884
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -70,7 +70,7 @@ PASS: test  =
      Enabled services:{{com.demerdash.soundplayer/com.demerdash.soundplayer.playback.VolumeKeyService}}
      Binding services:{}
      Crashed services:{}]
-state after combo on home screen: 3
+state after physical Vol+/Vol- on home screen: 3 ( -> )
 FAIL: test 3 = 2 ::  
 PASS: test 3 = 3
 == shuffle stays on until changed (also after closing the app)
