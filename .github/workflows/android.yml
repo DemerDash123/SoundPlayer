@@ -32,7 +32,8 @@ jobs:
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }
           cmake -S app/src/main/cpp -B /tmp/aihost -DCMAKE_BUILD_TYPE=Release > /dev/null
           cmake --build /tmp/aihost --target soundai_selftest -j4 > /dev/null
-          for f in ci/ai-fixtures/*; do
+          for f in ci/ai-fixtures/* ci/ai-candidates/*; do
+            [ -f "$f" ] || continue
             ffmpeg -v error -y -i "$f" -ac 1 -ar 16000 -f f32le /tmp/a.f32
             echo "$(basename "$f"): $(/tmp/aihost/soundai_selftest app/src/main/assets/whisper-tiny.bin /tmp/a.f32 | tr '\n' ' ')" | tee -a ci-build/selftest.txt
           done
@@ -45,7 +46,9 @@ jobs:
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           cp app/build/outputs/apk/release/app-release-unsigned.apk SoundPlayer-release-unsigned.apk
-          $BT/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey \
+          keytool -genkeypair -keystore /tmp/ci.jks -storepass android -keypass android -alias ci -keyalg RSA \
+            -keysize 2048 -validity 30 -dname "CN=SoundPlayer CI" > /dev/null 2>&1
+          $BT/apksigner sign --ks /tmp/ci.jks --ks-pass pass:android --ks-key-alias ci \
             --out SoundPlayer-ci.apk SoundPlayer-release-unsigned.apk
           unzip -l SoundPlayer-ci.apk | grep -E "\.so|assets/" | tee ci-build/apk-contents.txt
           ls -la SoundPlayer-*.apk | tee -a ci-build/apk-contents.txt
