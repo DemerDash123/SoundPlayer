@@ -1,0 +1,9 @@
+  1243784  1981-01-01 01:01   lib/arm64-v8a/libsoundai.so
+  3401664  1981-01-01 01:01   lib/arm64-v8a/libtensorflowlite_jni.so
+  1545408  1981-01-01 01:01   lib/x86_64/libsoundai.so
+  4543712  1981-01-01 01:01   lib/x86_64/libtensorflowlite_jni.so
+ 32152673  1981-01-01 01:01   assets/whisper-tiny.bin
+  4126810  1981-01-01 01:01   assets/yamnet.tflite
+     6230  1981-01-01 01:01   assets/yamnet_labels.txt
+-rw-r--r-- 1 runner runner 47303597 Nov 29 12:35 SoundPlayer-ci.apk
+-rw-r--r-- 1 runner runner 47285574 Nov 29 12:35 SoundPlayer-release-unsigned.apk
