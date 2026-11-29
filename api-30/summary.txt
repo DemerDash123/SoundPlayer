@@ -8,103 +8,111 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 790
-WaitTime: 798
+TotalTime: 733
+WaitTime: 740
 Complete
-FAIL: python3 ci/ui.py exists text:Aurora Lights 15 :: NOT FOUND: text:Aurora Lights 
-FAIL: python3 ci/ui.py exists text:ليالي مسقط 5 :: NOT FOUND: text:ليالي مسقط 
+PASS: python3 ci/ui.py exists text:Aurora Lights 15
+PASS: python3 ci/ui.py exists text:ليالي مسقط 5
 PASS: short (<30s) clip hidden
 == play a song
-state=0
-FAIL: test 0 = 3 ::  
-FAIL: python3 ci/ui.py exists id:mini_player 5 :: NOT FOUND: id:mini_player 
+state=3
+PASS: test 3 = 3
+PASS: python3 ci/ui.py exists id:mini_player 5
 == now playing (UI navigation runs paused so uiautomator can reach idle)
-FAIL: python3 ci/ui.py exists id:np_title 5 :: NOT FOUND: id:np_title 
+PASS: python3 ci/ui.py exists id:np_title 5
 == synced lyrics
-FAIL: python3 ci/ui.py exists contains:Welcome to SoundPlayer 5 :: NOT FOUND: contains:Welcome to SoundPlayer 
+PASS: python3 ci/ui.py exists contains:Welcome to SoundPlayer 5
 == media keys
-before:  / after: 
-FAIL: test  !=  ::  
-state=0
-FAIL: test 0 = 2 ::  
-FAIL: test 0 = 3 ::  
+before: metadata: size=10, description=Aurora Lights / after: metadata: size=10, description=Desert Wind
+PASS: test metadata: size=10, description=Desert Wind != metadata: size=10, description=Aurora Lights
+state=2
+PASS: test 2 = 2
+PASS: test 3 = 3
 == notification
-FAIL: grep -q com.demerdash.soundplayer ci-out/notification.txt ::  
+PASS: grep -q com.demerdash.soundplayer ci-out/notification.txt
 == queue
-FAIL: python3 ci/ui.py exists text:Up next 5 :: NOT FOUND: text:Up next 
+PASS: python3 ci/ui.py exists text:Up next 5
 == equalizer
-FAIL: python3 ci/ui.py exists text:Bass boost 5 :: NOT FOUND: text:Bass boost 
+PASS: python3 ci/ui.py exists text:Bass boost 5
 == speed dialog
 == tabs
-FAIL: python3 ci/ui.py exists text:Northern Sky 5 :: NOT FOUND: text:Northern Sky 
-FAIL: python3 ci/ui.py exists text:Play 5 :: NOT FOUND: text:Play 
-FAIL: python3 ci/ui.py exists text:Favorites 5 :: NOT FOUND: text:Favorites 
+PASS: python3 ci/ui.py exists text:Northern Sky 5
+PASS: python3 ci/ui.py exists text:Play 5
+PASS: python3 ci/ui.py exists text:Favorites 5
 == search
-FAIL: python3 ci/ui.py exists text:Ocean Drive 5 :: NOT FOUND: text:Ocean Drive 
+PASS: python3 ci/ui.py exists text:Ocean Drive 5
 == tab order: Playlists is second
-FAIL: tab order {}
+PASS: tab order
 == multi-select songs -> add to new playlist
-FAIL: python3 ci/ui.py exists text:3 selected 5 :: NOT FOUND: text:3 selected 
-FAIL: python3 ci/ui.py exists text:Shuffle all 5 :: NOT FOUND: text:Shuffle all 
-FAIL: python3 ci/ui.py exists text:RoadTrip 5 :: NOT FOUND: text:RoadTrip 
-FAIL: python3 ci/ui.py exists contains:3 songs 5 :: NOT FOUND: contains:3 songs 
-FAIL: python3 ci/ui.py exists text:Ocean Drive 5 :: NOT FOUND: text:Ocean Drive 
+PASS: python3 ci/ui.py exists text:3 selected 5
+PASS: python3 ci/ui.py exists text:Shuffle all 5
+PASS: python3 ci/ui.py exists text:RoadTrip 5
+PASS: python3 ci/ui.py exists contains:3 songs 5
+PASS: python3 ci/ui.py exists text:Ocean Drive 5
 == sort inside a playlist (Artist) and it is remembered
-FAIL: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights :: NOT FOUND: text:Ocean Drive 
-FAIL: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights :: NOT FOUND: text:Ocean Drive 
-FAIL: python3 ci/ui.py exists id:detail_sort 3 :: NOT FOUND: id:detail_sort 
+PASS: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights
+PASS: python3 ci/ui.py above text:Ocean Drive text:Aurora Lights
+PASS: python3 ci/ui.py exists id:detail_sort 3
 == multi-select remove from playlist
-FAIL: python3 ci/ui.py exists contains:1 song 5 :: NOT FOUND: contains:1 song 
-FAIL: python3 ci/ui.py exists id:btn_sort 3 :: NOT FOUND: id:btn_sort 
+PASS: python3 ci/ui.py exists contains:1 song 5
+PASS: python3 ci/ui.py exists id:btn_sort 3
 == settings + light theme
 == background playback
-FAIL: test  = 3 ::  
+PASS: test 3 = 3
 == volume up + down together = pause / resume (inside the app)
-FAIL: test 0 = 3 ::  
-state=0  -> 
-FAIL: test 0 = 2 ::  
-FAIL: test 0 = 3 ::  
+PASS: test 3 = 3
+state=2  -> 
+PASS: test 2 = 2
+PASS: test 3 = 3
 PASS: test  = 
 == volume up + down from the home screen (accessibility service)
      Bound services:{Service[label=SoundPlayer volume butt…, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=TYPE_ANNOUNCEMENT, notificationTimeout=1000, requestA11yBtn=false]}
      Enabled services:{{com.demerdash.soundplayer/com.demerdash.soundplayer.playback.VolumeKeyService}}
      Binding services:{}
      Crashed services:{}]
-state after physical Vol+/Vol- on home screen:  ( -> )
-INFO: background volume buttons on Android 30: state= (known limitation below Android 13)
+state after physical Vol+/Vol- on home screen: 3 ( -> )
+INFO: background volume buttons on Android 30: state=3 (known limitation below Android 13)
 == shuffle stays on until changed (also after closing the app)
-FAIL: test  = Shuffle on ::  
-after restart + tapping a song: 
-FAIL: test  = Shuffle on ::  
-FAIL: test  = Shuffle off ::  
-FAIL: test  = Shuffle off ::  
+PASS: test Shuffle on = Shuffle on
+after restart + tapping a song: Shuffle on
+PASS: test Shuffle on = Shuffle on
+PASS: test Shuffle off = Shuffle off
+PASS: test Shuffle off = Shuffle off
 == multi-select delete from device
-FAIL: python3 ci/ui.py exists text:2 selected 5 :: NOT FOUND: text:2 selected 
+PASS: python3 ci/ui.py exists text:2 selected 5
 PASS: deleted songs gone from library
-FAIL: python3 ci/ui.py exists text:Aurora Lights 5 :: NOT FOUND: text:Aurora Lights 
-FAIL: python3 ci/ui.py exists text:3 songs 5 :: NOT FOUND: text:3 songs 
+PASS: python3 ci/ui.py exists text:Aurora Lights 5
+PASS: python3 ci/ui.py exists text:3 songs 5
 == AI smart playlists (on-device YAMNet + Whisper)
-FAIL: python3 ci/ui.py exists text:Morning Show 15 :: NOT FOUND: text:Morning Show 
-FAIL: python3 ci/ui.py exists text:Smart playlists (AI) 5 :: NOT FOUND: text:Smart playlists (AI) 
-FAIL: python3 ci/ui.py exists text:Analyze my music 5 :: NOT FOUND: text:Analyze my music 
+PASS: python3 ci/ui.py exists text:Morning Show 15
+PASS: python3 ci/ui.py exists text:Smart playlists (AI) 5
+PASS: python3 ci/ui.py exists text:Analyze my music 5
 --------- beginning of main
---------- beginning of system
 --------- beginning of kernel
-FAIL: grep -qE analysis done: ([0-9]+)/\1  ci-out/ai_log.txt ::  
-FAIL: grep -q models: yamnet=true whisper=true ci-out/ai_log.txt ::  
-FAIL: grep -qE result: Morning Show .*groups=\[lang:en ci-out/ai_log.txt ::  
-FAIL: grep -qE result: برنامج الصباح .*groups=\[lang:ar ci-out/ai_log.txt ::  
+--------- beginning of system
+11-29 11:30:30.843  8753  9591 I SoundAI : whisper model loaded (32152673 bytes)
+11-29 11:30:30.844  8753  9591 I SoundAI : models: yamnet=true whisper=true in 278 ms
+11-29 11:30:31.887  8753  9591 I SoundAI : result: Aurora Lights | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.95),Telephone(0.38),Busy signal(0.24),Dial tone(0.19),Alarm(0.08),Chirp tone(0.02) | 1041 ms
+11-29 11:30:32.898  8753  9591 I SoundAI : result: Desert Wind | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(1.00),Harmonic(0.02),Chirp tone(0.01),Musical instrument(0.00),Music(0.00),Synthesizer(0.00) | 1008 ms
+11-29 11:30:41.581  8753  9591 I SoundAI : result: Morning Show | frames=40 vocal=0.15 speech=0.50 lang=en(0.94),sv(0.01),th(0.01) groups=[lang:en, sound:speech] top=Music(0.27),Speech(0.12),Synthesizer(0.10),Keyboard (musical)(0.08),Sine wave(0.07),Electric piano(0.03) | 8681 ms
+11-29 11:30:49.963  8753  9591 I SoundAI : result: برنامج الصباح | frames=40 vocal=0.17 speech=0.29 lang=ar(0.98),en(0.01),fr(0.01) groups=[lang:ar, sound:vocals] top=Music(0.24),Speech(0.13),Synthesizer(0.10),Keyboard (musical)(0.10),Sine wave(0.07),Musical instrument(0.04) | 8380 ms
+11-29 11:30:50.756  8753  9591 I SoundAI : result: ليالي مسقط | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.98),Telephone(0.04),Dial tone(0.02),Busy signal(0.01),Alarm(0.01),Harmonic(0.00) | 791 ms
+11-29 11:30:50.757  8753  9591 I SoundAI : analysis done: 5/5 in 20 s
+PASS: grep -qE analysis done: ([0-9]+)/\1  ci-out/ai_log.txt
+PASS: grep -q models: yamnet=true whisper=true ci-out/ai_log.txt
+PASS: grep -qE result: Morning Show .*groups=\[lang:en ci-out/ai_log.txt
+PASS: grep -qE result: برنامج الصباح .*groups=\[lang:ar ci-out/ai_log.txt
 PASS: instrumental fixture has no language
-FAIL: python3 ci/ui.py exists text:English 10 :: NOT FOUND: text:English 
-FAIL: python3 ci/ui.py exists text:Arabic 5 :: NOT FOUND: text:Arabic 
-FAIL: python3 ci/ui.py exists text:All songs analyzed 5 :: NOT FOUND: text:All songs analyzed 
-FAIL: python3 ci/ui.py exists text:برنامج الصباح 5 :: NOT FOUND: text:برنامج الصباح 
+PASS: python3 ci/ui.py exists text:English 10
+PASS: python3 ci/ui.py exists text:Arabic 5
+PASS: python3 ci/ui.py exists text:All songs analyzed 5
+PASS: python3 ci/ui.py exists text:برنامج الصباح 5
 PASS: Arabic group has no English song
-FAIL: python3 ci/ui.py exists text:Arabic 5 :: NOT FOUND: text:Arabic 
+PASS: python3 ci/ui.py exists text:Arabic 5
 == AI: find songs similar to an example
-FAIL: python3 ci/ui.py exists text:Songs like these 5 :: NOT FOUND: text:Songs like these 
-FAIL: python3 ci/ui.py exists text:Morning Show 5 :: NOT FOUND: text:Morning Show 
-FAIL: python3 ci/ui.py exists text:Save as playlist 5 :: NOT FOUND: text:Save as playlist 
+PASS: python3 ci/ui.py exists text:Songs like these 5
+PASS: python3 ci/ui.py exists text:Morning Show 5
+PASS: python3 ci/ui.py exists text:Save as playlist 5
 == crash check
 PASS: no crashes / ANRs
-FAILURES: 52
+FAILURES: 0
