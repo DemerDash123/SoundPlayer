@@ -150,6 +150,16 @@ shot new_playlist_detail
 check $UI exists "contains:3 songs" 5
 check $UI exists "text:Ocean Drive" 5
 
+log "sort inside a playlist (Artist) and it is remembered"
+$UI tap "id:detail_sort" && sleep 1
+$UI tap "text:Artist" && sleep 2
+shot playlist_sorted_by_artist
+check $UI above "text:Ocean Drive" "text:Aurora Lights"
+adb shell input keyevent KEYCODE_BACK; sleep 1
+$UI tap "text:RoadTrip" && sleep 2
+check $UI above "text:Ocean Drive" "text:Aurora Lights"
+check $UI exists "id:detail_sort" 3
+
 log "multi-select remove from playlist"
 $UI longtap "text:Aurora Lights" && sleep 1
 $UI tap "text:Ocean Drive" && sleep 1
@@ -158,6 +168,7 @@ shot remove_choice
 $UI tap "text:Remove from playlist" && sleep 2
 check $UI exists "contains:1 song" 5
 adb shell input keyevent KEYCODE_BACK; sleep 1
+check $UI exists "id:btn_sort" 3
 $UI tap "text:Songs"; sleep 1
 
 log "settings + light theme"
@@ -176,6 +187,51 @@ adb shell input keyevent KEYCODE_HOME; sleep 5
 check test "$(state)" = "3"
 adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 3
 shot resumed
+
+shuffle_state() { adb shell dumpsys media_session | grep -oE "Shuffle (on|off)" | head -1; }
+vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE "volume is [0-9]+" | head -1; }
+
+log "volume up + down together = pause / resume (inside the app)"
+adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2
+adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep 2
+check test "$(state)" = "3"
+V1=$(vol)
+adb shell input keyevent 24 25; sleep 2
+echo "state=$(state) $V1 -> $(vol)" | tee -a "$OUT/summary.txt"
+check test "$(state)" = "2"
+adb shell input keyevent 25 24; sleep 2
+check test "$(state)" = "3"
+check test "$(vol)" = "$V1"
+
+log "volume up + down from the home screen (accessibility service)"
+adb shell settings put secure enabled_accessibility_services $PKG/$PKG.playback.VolumeKeyService
+adb shell settings put secure accessibility_enabled 1
+sleep 3
+adb shell input keyevent KEYCODE_HOME; sleep 2
+adb shell input keyevent 24 25; sleep 2
+echo "state after combo on home screen: $(state)" | tee -a "$OUT/summary.txt"
+check test "$(state)" = "2"
+adb shell input keyevent 24 25; sleep 2
+check test "$(state)" = "3"
+adb shell settings put secure enabled_accessibility_services '""'
+
+log "shuffle stays on until changed (also after closing the app)"
+adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2
+$UI tap "text:Shuffle all"; sleep 2
+check test "$(shuffle_state)" = "Shuffle on"
+adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2
+adb shell am force-stop $PKG; sleep 2
+adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 4
+$UI tap "text:Aurora Lights"; sleep 3
+echo "after restart + tapping a song: $(shuffle_state)" | tee -a "$OUT/summary.txt"
+check test "$(shuffle_state)" = "Shuffle on"
+adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2
+$UI tap "id:mini_title"; sleep 2
+$UI tap "id:np_shuffle"; sleep 1
+check test "$(shuffle_state)" = "Shuffle off"
+adb shell input keyevent KEYCODE_BACK; sleep 1
+$UI tap "text:Desert Wind"; sleep 3
+check test "$(shuffle_state)" = "Shuffle off"
 
 log "multi-select delete from device"
 adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 1

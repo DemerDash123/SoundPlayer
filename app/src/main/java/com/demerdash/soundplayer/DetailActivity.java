@@ -153,6 +153,12 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
                 finish();
             }
         });
+        findViewById(R.id.detail_sort).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showSort();
+            }
+        });
         findViewById(R.id.detail_more).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -323,6 +329,9 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
                 break;
             }
         }
+        boolean sortable = type >= TYPE_PLAYLIST;
+        findViewById(R.id.detail_sort).setVisibility(sortable ? View.VISIBLE : View.GONE);
+        if (sortable) applySort();
         titleView.setText(title);
         subView.setText(sub);
         barTitle.setText(title);
@@ -366,6 +375,80 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
         if (row.type != Row.SONG) return;
         long plId = userPlaylist != null ? userPlaylist.id : -1;
         int plIdx = userPlaylist != null && row.songIndex < playlistIndex.size() ? playlistIndex.get(row.songIndex) : -1;
-        Dialogs.songMenu(this, (Song) row.data, anchor, plId, plIdx, reload);
+        Dialogs.songMenu(this, (Song) row.data, anchor, plId, plIdx, currentSort() == 0, reload);
+    }
+
+    // ------------------------------------------------------------------ sorting (playlists & smart lists)
+
+    private String sortKey() {
+        return type == TYPE_PLAYLIST ? "pl_" + id : "smart_" + type;
+    }
+
+    private int currentSort() {
+        return type >= TYPE_PLAYLIST ? com.demerdash.soundplayer.data.Prefs.sort(this, sortKey(), 0) : 0;
+    }
+
+    private void showSort() {
+        String first = getString(type == TYPE_PLAYLIST ? R.string.sort_custom : R.string.sort_default);
+        String[] options = {first, getString(R.string.sort_title), getString(R.string.sort_artist), getString(R.string.sort_album),
+                getString(R.string.sort_duration), getString(R.string.sort_date_added)};
+        Dialogs.choose(this, getString(R.string.sort_by), options, currentSort(), new Dialogs.Choice() {
+            @Override
+            public void onChosen(int index) {
+                com.demerdash.soundplayer.data.Prefs.setSort(DetailActivity.this, sortKey(), index);
+                load();
+                list.setSelection(0);
+            }
+        });
+    }
+
+    /** Sorts {@code songs} (and the matching playlist positions) by the saved order for this list. */
+    private void applySort() {
+        final int sort = currentSort();
+        if (sort == 0 || songs.size() < 2) return;
+        final java.text.Collator col = java.text.Collator.getInstance();
+        col.setStrength(java.text.Collator.PRIMARY);
+        final List<Song> src = songs;
+        List<Integer> order = new ArrayList<>();
+        for (int i = 0; i < src.size(); i++) order.add(i);
+        java.util.Collections.sort(order, new java.util.Comparator<Integer>() {
+            @Override
+            public int compare(Integer x, Integer y) {
+                Song a = src.get(x);
+                Song b = src.get(y);
+                int r;
+                switch (sort) {
+                    case 1:
+                        r = col.compare(a.title, b.title);
+                        break;
+                    case 2:
+                        r = col.compare(a.artist, b.artist);
+                        if (r == 0) r = col.compare(a.title, b.title);
+                        break;
+                    case 3:
+                        r = col.compare(a.album, b.album);
+                        if (r == 0) r = a.track - b.track;
+                        break;
+                    case 4:
+                        r = Long.compare(b.duration, a.duration);
+                        break;
+                    default:
+                        r = Long.compare(b.dateAdded, a.dateAdded);
+                        break;
+                }
+                return r != 0 ? r : x - y;
+            }
+        });
+        List<Song> sorted = new ArrayList<>();
+        List<Integer> idx = new ArrayList<>();
+        for (Integer i : order) {
+            sorted.add(src.get(i));
+            if (i < playlistIndex.size()) idx.add(playlistIndex.get(i));
+        }
+        songs = sorted;
+        if (!playlistIndex.isEmpty()) {
+            playlistIndex.clear();
+            playlistIndex.addAll(idx);
+        }
     }
 }

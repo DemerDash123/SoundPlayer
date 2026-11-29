@@ -98,6 +98,29 @@ public final class SettingsActivity extends BaseActivity {
         toggle(R.drawable.ic_equalizer, R.string.set_fade, R.string.set_fade_summary, "fade", Prefs.fade(this));
         toggle(R.drawable.ic_history, R.string.set_resume_rewind, R.string.set_resume_rewind_summary, "rewind_resume", Prefs.rewindOnResume(this));
         toggle(R.drawable.ic_info, R.string.set_keep_screen_on, R.string.set_keep_screen_on_summary, "keep_screen_on", Prefs.keepScreenOn(this));
+        toggle(R.drawable.ic_volume, R.string.set_volume_combo, R.string.set_volume_combo_summary, "volume_combo", Prefs.volumeCombo(this));
+        boolean bgOn = com.demerdash.soundplayer.playback.VolumeKeyService.isEnabled(this);
+        row(R.drawable.ic_volume, getString(R.string.set_volume_background),
+                getString(bgOn ? R.string.set_volume_background_on : R.string.set_volume_background_off), null,
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        new android.app.AlertDialog.Builder(SettingsActivity.this)
+                                .setTitle(R.string.set_volume_background)
+                                .setMessage(R.string.volume_background_help)
+                                .setPositiveButton(R.string.perm_settings_button, new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(android.content.DialogInterface d, int w) {
+                                        try {
+                                            startActivity(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                                        } catch (Exception ignored) {
+                                        }
+                                    }
+                                })
+                                .setNegativeButton(R.string.cancel, null)
+                                .show();
+                    }
+                });
         row(R.drawable.ic_tune, getString(R.string.menu_equalizer), null, null, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -122,6 +145,12 @@ public final class SettingsActivity extends BaseActivity {
                 }
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (container != null) build();
     }
 
     private void section(int title) {

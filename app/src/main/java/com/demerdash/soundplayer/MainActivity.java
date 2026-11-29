@@ -341,7 +341,6 @@ public final class MainActivity extends BaseActivity implements MusicLibrary.Lis
                 tabsScroll.smoothScrollTo(Math.max(0, x), 0);
             }
         });
-        sortButton.setVisibility(t == TAB_PLAYLISTS ? View.GONE : View.VISIBLE);
         refresh();
         restoreScroll();
         if (animate) {
@@ -598,6 +597,31 @@ public final class MainActivity extends BaseActivity implements MusicLibrary.Lis
         rows.add(smartRow(DetailActivity.TYPE_MOST_PLAYED, R.drawable.ic_trending, R.string.most_played,
                 countSongs(library.songsFor(store.mostPlayed(100)).size())));
         List<Playlist> pls = store.playlists();
+        int sort = Prefs.sort(this, "playlists", 0);
+        if (sort == 1) {
+            Collections.sort(pls, new Comparator<Playlist>() {
+                @Override
+                public int compare(Playlist a, Playlist b) {
+                    return collator.compare(a.name, b.name);
+                }
+            });
+        } else if (sort == 2) {
+            final java.util.Map<Long, Integer> sizes = new java.util.HashMap<>();
+            for (Playlist p : pls) sizes.put(p.id, library.songsFor(p.songIds).size());
+            Collections.sort(pls, new Comparator<Playlist>() {
+                @Override
+                public int compare(Playlist a, Playlist b) {
+                    return sizes.get(b.id) - sizes.get(a.id);
+                }
+            });
+        } else if (sort == 3) {
+            Collections.sort(pls, new Comparator<Playlist>() {
+                @Override
+                public int compare(Playlist a, Playlist b) {
+                    return a.created > b.created ? -1 : (a.created == b.created ? 0 : 1);
+                }
+            });
+        }
         if (!pls.isEmpty()) rows.add(Row.header(getString(R.string.tab_playlists)));
         for (Playlist p : pls) {
             Row r = new Row(Row.PLAYLIST, p);
@@ -737,6 +761,11 @@ public final class MainActivity extends BaseActivity implements MusicLibrary.Lis
             case TAB_FOLDERS:
                 key = "folders";
                 options = new String[]{getString(R.string.sort_name), getString(R.string.sort_song_count)};
+                break;
+            case TAB_PLAYLISTS:
+                key = "playlists";
+                options = new String[]{getString(R.string.sort_oldest_first), getString(R.string.sort_name),
+                        getString(R.string.sort_song_count), getString(R.string.sort_newest_first)};
                 break;
             default:
                 return;

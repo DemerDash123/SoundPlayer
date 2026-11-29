@@ -114,6 +114,15 @@ public abstract class BaseActivity extends Activity implements PlaybackService.L
     protected void onServiceReady() {
     }
 
+    private final com.demerdash.soundplayer.playback.VolumeCombo volumeCombo = new com.demerdash.soundplayer.playback.VolumeCombo();
+
+    /** Volume Up + Volume Down together = play / pause (inside the app; the accessibility service covers the rest). */
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (com.demerdash.soundplayer.data.Prefs.volumeCombo(this) && volumeCombo.handle(this, event)) return true;
+        return super.dispatchKeyEvent(event);
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (!com.demerdash.soundplayer.ui.Dialogs.onActivityResult(this, requestCode, resultCode, data)) {

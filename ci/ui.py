@@ -62,6 +62,15 @@ def center(node):
 
 def main():
     action, query = sys.argv[1], sys.argv[2]
+    if action == "above":  # ui.py above text:A text:B  -> A is shown above B
+        root = dump()
+        a, b = find(root, query), find(root, sys.argv[3])
+        if a is None or b is None:
+            print(f"NOT FOUND: {query if a is None else sys.argv[3]}")
+            sys.exit(1)
+        ya, yb = center(a)[1], center(b)[1]
+        print(f"{query} y={ya}, {sys.argv[3]} y={yb}")
+        sys.exit(0 if ya < yb else 1)
     timeout = float(sys.argv[3]) if len(sys.argv) > 3 else 8
     end = time.time() + timeout
     node = None

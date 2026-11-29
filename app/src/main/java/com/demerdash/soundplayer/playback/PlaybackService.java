@@ -178,6 +178,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                 .build();
         sessionId = am.generateAudioSessionId();
+        queue.setRepeat(Prefs.repeat(this));
         speed = Prefs.speed(this);
         pitch = Prefs.pitch(this);
         balance = Prefs.balance(this) / 100f;
@@ -426,7 +427,9 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
 
     public void playSongs(List<Song> songs, int start, boolean shuffle) {
         if (songs == null || songs.isEmpty()) return;
-        queue.setQueue(new ArrayList<>(songs), start, shuffle);
+        // Shuffle is "sticky": once the user turns it on it stays on for new lists until turned off.
+        if (shuffle) Prefs.setShuffleRepeat(this, true, queue.repeatMode());
+        queue.setQueue(new ArrayList<>(songs), start, shuffle || Prefs.shuffle(this));
         consecutiveErrors = 0;
         openCurrent(true, 0);
         notifyQueue();
@@ -497,6 +500,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
 
     public void toggleShuffle() {
         queue.setShuffle(!queue.isShuffle());
+        Prefs.setShuffleRepeat(this, queue.isShuffle(), queue.repeatMode());
         prepareNext();
         publishState();
         notifyChanged();
@@ -506,6 +510,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
 
     public void cycleRepeat() {
         queue.cycleRepeat();
+        Prefs.setShuffleRepeat(this, Prefs.shuffle(this), queue.repeatMode());
         if (player != null) {
             try {
                 player.setLooping(queue.repeatMode() == QueueManager.REPEAT_ONE);
@@ -1378,7 +1383,8 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
             b.addCustomAction(new PlaybackState.CustomAction.Builder(CA_FAVORITE,
                     getString(fav ? R.string.menu_remove_favorite : R.string.menu_add_favorite),
                     fav ? R.drawable.ic_favorite : R.drawable.ic_favorite_border).build());
-            b.addCustomAction(new PlaybackState.CustomAction.Builder(CA_SHUFFLE, getString(R.string.shuffle),
+            b.addCustomAction(new PlaybackState.CustomAction.Builder(CA_SHUFFLE,
+                    getString(queue.isShuffle() ? R.string.shuffle_on : R.string.shuffle_off),
                     R.drawable.ic_shuffle).build());
             int rm = queue.repeatMode();
             b.addCustomAction(new PlaybackState.CustomAction.Builder(CA_REPEAT, getString(R.string.repeat),

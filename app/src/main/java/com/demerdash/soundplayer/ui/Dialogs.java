@@ -131,6 +131,11 @@ public final class Dialogs {
     /** Options for one song. {@code playlistId} >= 0 adds playlist editing items for position {@code index}. */
     public static void songMenu(final BaseActivity a, final Song s, View anchor, final long playlistId, final int index,
                                 final Runnable onChanged) {
+        songMenu(a, s, anchor, playlistId, index, true, onChanged);
+    }
+
+    public static void songMenu(final BaseActivity a, final Song s, View anchor, final long playlistId, final int index,
+                                boolean allowMove, final Runnable onChanged) {
         PopupMenu p = new PopupMenu(a, anchor);
         Menu m = p.getMenu();
         add(m, M_PLAY_NEXT, R.string.menu_play_next, R.drawable.ic_play_next, a);
@@ -141,8 +146,10 @@ public final class Dialogs {
                 fav ? R.drawable.ic_favorite : R.drawable.ic_favorite_border, a);
         if (playlistId >= 0) {
             add(m, M_REMOVE_PL, R.string.menu_remove_from_playlist, R.drawable.ic_close, a);
-            add(m, M_UP, R.string.menu_move_up, R.drawable.ic_chevron_up, a);
-            add(m, M_DOWN, R.string.menu_move_down, R.drawable.ic_chevron_down, a);
+            if (allowMove) {
+                add(m, M_UP, R.string.menu_move_up, R.drawable.ic_chevron_up, a);
+                add(m, M_DOWN, R.string.menu_move_down, R.drawable.ic_chevron_down, a);
+            }
         }
         if (!s.isExternal()) {
             add(m, M_ALBUM, R.string.menu_go_to_album, R.drawable.ic_album, a);

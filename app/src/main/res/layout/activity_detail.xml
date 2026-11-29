@@ -42,6 +42,13 @@
             android:textStyle="bold" />
 
         <ImageButton
+            android:id="@+id/detail_sort"
+            style="@style/SP.IconButton"
+            android:contentDescription="@string/sort"
+            android:src="@drawable/ic_sort"
+            android:visibility="gone" />
+
+        <ImageButton
             android:id="@+id/detail_more"
             style="@style/SP.IconButton"
             android:contentDescription="@string/more"

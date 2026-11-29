@@ -83,6 +83,24 @@ public final class Prefs {
         get(c).edit().putBoolean(key, v).apply();
     }
 
+    /** Shuffle stays on (or off) for every new list until the user changes it. */
+    public static boolean shuffle(Context c) {
+        return get(c).getBoolean("shuffle", false);
+    }
+
+    public static int repeat(Context c) {
+        return get(c).getInt("repeat", 0);
+    }
+
+    public static void setShuffleRepeat(Context c, boolean shuffle, int repeat) {
+        get(c).edit().putBoolean("shuffle", shuffle).putInt("repeat", repeat).apply();
+    }
+
+    /** Volume Up + Volume Down together toggles play/pause. */
+    public static boolean volumeCombo(Context c) {
+        return get(c).getBoolean("volume_combo", true);
+    }
+
     public static float speed(Context c) {
         return get(c).getFloat("speed", 1f);
     }

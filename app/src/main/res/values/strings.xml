@@ -256,4 +256,18 @@
     <string name="shortcut_shuffle">Shuffle</string>
     <string name="shortcut_shuffle_long">Shuffle all songs</string>
     <string name="favorite">Favorite</string>
+    <string name="shuffle_on">Shuffle on</string>
+    <string name="shuffle_off">Shuffle off</string>
+    <string name="sort_custom">Custom order</string>
+    <string name="sort_default">Default</string>
+    <string name="sort_oldest_first">Oldest first</string>
+    <string name="sort_newest_first">Newest first</string>
+    <string name="set_volume_combo">Play/pause with volume buttons</string>
+    <string name="set_volume_combo_summary">Press Volume Up and Volume Down together to pause or resume</string>
+    <string name="set_volume_background">Volume buttons outside the app</string>
+    <string name="set_volume_background_on">On – works on the home screen and in other apps</string>
+    <string name="set_volume_background_off">Off – works only while SoundPlayer is open. Tap to turn on</string>
+    <string name="volume_service_label">SoundPlayer volume buttons</string>
+    <string name="volume_service_description">Lets you pause and resume music by pressing Volume Up and Volume Down together, even when SoundPlayer is in the background. It only watches the two volume keys and cannot read your screen or what you type.</string>
+    <string name="volume_background_help">Android needs one extra permission for this:\n\n1. Tap Open settings.\n2. Open “Downloaded apps” (or “Installed apps”) → SoundPlayer volume buttons → turn it on.\n\nIf it is greyed out (“Restricted setting”): go to Settings → Apps → SoundPlayer → ⋮ menu → Allow restricted settings, then try again.\n\nSoundPlayer only watches the two volume keys.</string>
 </resources>
