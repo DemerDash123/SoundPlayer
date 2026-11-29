@@ -30,6 +30,11 @@ A fast, beautiful, **100% offline** music player for Android — inspired by Lar
 - **Lyrics**: synced (karaoke-style) and plain lyrics from tags or `.lrc` files; import or paste your own
 - **Equalizer**: 10-band studio EQ with soft limiter, 22 presets (incl. *Arabic / Oud*), bass, 3D, loudness, balance
 - **Playlists**: create/rename/delete, Favorites, Recently added/played, Most played, export to M3U
+- **Volume buttons**: press Volume Up + Volume Down together to pause/resume (in the app; optionally everywhere
+  via an accessibility service that only watches those two keys)
+- **Smart shuffle**: shuffle/repeat stay as you left them for every new list, even after closing the app
+- **Sorting everywhere**: songs, albums, artists, folders, the playlist list and inside each playlist
+- **Multi-select**: long-press to select songs, then add them to any playlist, queue, favorites, share or delete
 - **Extras**: sleep timer (incl. "end of song"), home-screen widget, app shortcuts, "Open with" for audio files,
   set as ringtone, share, song info (bitrate, sample rate…), delete, dark/light/system theme with 8 accent colors,
   hides short clips (voice notes, ringtones)

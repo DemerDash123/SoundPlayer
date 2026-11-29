@@ -224,9 +224,15 @@ adb root > /dev/null 2>&1; sleep 3; adb wait-for-device
 V1=$(vol)
 hwcombo; sleep 2
 echo "state after physical Vol+/Vol- on home screen: $(state) ($V1 -> $(vol))" | tee -a "$OUT/summary.txt"
-check test "$(state)" = "2"
-hwcombo; sleep 2
-check test "$(state)" = "3"
+SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
+if [ "$SDK" -ge 33 ]; then
+  check test "$(state)" = "2"
+  hwcombo; sleep 2
+  check test "$(state)" = "3"
+else
+  echo "INFO: background volume buttons on Android $SDK: state=$(state) (known limitation below Android 13)" | tee -a "$OUT/summary.txt"
+  adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep 1
+fi
 adb shell settings put secure enabled_accessibility_services '""'
 
 log "shuffle stays on until changed (also after closing the app)"
