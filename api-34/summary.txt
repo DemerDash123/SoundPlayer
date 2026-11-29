@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 613
-WaitTime: 619
+TotalTime: 652
+WaitTime: 664
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -71,9 +71,9 @@ PASS: test volume is 5 = volume is 5
      Binding services:{}
      Crashed services:{}
 --
-[com.demerdash.soundplayer][com.android.systemui][com.demerdash.soundplayer][com.android.inputmethod.latin][com.android.launcher3][com.android.launcher3][com.android.launcher3][com.demerdash.soundplayer]}]
+[com.demerdash.soundplayer][com.demerdash.soundplayer][com.android.launcher3][com.android.launcher3][com.android.systemui][com.demerdash.soundplayer][com.android.inputmethod.latin][com.android.launcher3]}]
 
-Window attributes:[{608=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 609=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 610=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 611=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 612=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 613=AccessibilityWindowAttributes{mAccessibilityWindowTitle=SoundPlayermLocales=[en_US]}, 614=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}, 615=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 616=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}}]
+Window attributes:[{608=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 609=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 610=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 611=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 612=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 613=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 614=AccessibilityWindowAttributes{mAccessibilityWindowTitle=SoundPlayermLocales=[en_US]}, 616=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 617=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}}]
 state after physical Vol+/Vol- on home screen: 2 (volume is 5 -> volume is 5)
 PASS: test 2 = 2
 PASS: test 3 = 3
@@ -93,29 +93,29 @@ PASS: python3 ci/ui.py exists text:Morning Show 15
 PASS: python3 ci/ui.py exists text:Smart playlists (AI) 5
 PASS: python3 ci/ui.py exists text:Analyze my music 5
 --------- beginning of main
-11-29 11:10:15.556  4626  5327 I SoundAI : whisper model loaded (32152673 bytes)
-11-29 11:10:15.557  4626  5327 I SoundAI : models: yamnet=true whisper=true in 99 ms
-11-29 11:10:16.629  4626  5327 I SoundAI : result: Aurora Lights | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.95),Telephone(0.38),Busy signal(0.24),Dial tone(0.19),Alarm(0.08),Chirp tone(0.02) | 1070 ms
-11-29 11:10:17.745  4626  5327 I SoundAI : result: Desert Wind | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(1.00),Harmonic(0.02),Chirp tone(0.01),Musical instrument(0.00),Music(0.00),Synthesizer(0.00) | 1114 ms
-11-29 11:10:26.370  4626  5327 I SoundAI : result: Morning Show | frames=40 vocal=0.13 speech=0.60 lang=en(0.95),sv(0.01),vi(0.01) groups=[lang:en, sound:speech] top=Music(0.27),Speech(0.12),Synthesizer(0.10),Keyboard (musical)(0.08),Sine wave(0.07),Electric piano(0.03) | 8623 ms
-11-29 11:10:27.412  4626  5327 I SoundAI : result: برنامج الصباح | frames=40 vocal=0.03 speech=1.00 lang=none groups=[sound:instrumental] top=Music(0.36),Synthesizer(0.16),Keyboard (musical)(0.13),Speech(0.07),Sine wave(0.06),Musical instrument(0.05) | 1041 ms
-11-29 11:10:28.411  4626  5327 I SoundAI : result: ليالي مسقط | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.98),Telephone(0.04),Dial tone(0.02),Busy signal(0.01),Alarm(0.01),Harmonic(0.00) | 997 ms
-11-29 11:10:28.412  4626  5327 I SoundAI : analysis done: 5/5 in 12 s
+11-29 11:29:59.183  4644  5339 I SoundAI : whisper model loaded (32152673 bytes)
+11-29 11:29:59.183  4644  5339 I SoundAI : models: yamnet=true whisper=true in 124 ms
+11-29 11:30:00.352  4644  5339 I SoundAI : result: Aurora Lights | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.95),Telephone(0.38),Busy signal(0.24),Dial tone(0.19),Alarm(0.08),Chirp tone(0.02) | 1168 ms
+11-29 11:30:01.479  4644  5339 I SoundAI : result: Desert Wind | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(1.00),Harmonic(0.02),Chirp tone(0.01),Musical instrument(0.00),Music(0.00),Synthesizer(0.00) | 1126 ms
+11-29 11:30:10.132  4644  5339 I SoundAI : result: Morning Show | frames=40 vocal=0.15 speech=0.50 lang=en(0.94),sv(0.01),th(0.01) groups=[lang:en, sound:speech] top=Music(0.27),Speech(0.12),Synthesizer(0.10),Keyboard (musical)(0.08),Sine wave(0.07),Electric piano(0.03) | 8651 ms
+11-29 11:30:18.775  4644  5339 I SoundAI : result: برنامج الصباح | frames=40 vocal=0.17 speech=0.29 lang=ar(0.98),en(0.01),fr(0.01) groups=[lang:ar, sound:vocals] top=Music(0.24),Speech(0.13),Synthesizer(0.10),Keyboard (musical)(0.10),Sine wave(0.07),Musical instrument(0.04) | 8643 ms
+11-29 11:30:19.760  4644  5339 I SoundAI : result: ليالي مسقط | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.98),Telephone(0.04),Dial tone(0.02),Busy signal(0.01),Alarm(0.01),Harmonic(0.00) | 983 ms
+11-29 11:30:19.761  4644  5339 I SoundAI : analysis done: 5/5 in 20 s
 PASS: grep -qE analysis done: ([0-9]+)/\1  ci-out/ai_log.txt
 PASS: grep -q models: yamnet=true whisper=true ci-out/ai_log.txt
 PASS: grep -qE result: Morning Show .*groups=\[lang:en ci-out/ai_log.txt
-FAIL: grep -qE result: برنامج الصباح .*groups=\[lang:ar ci-out/ai_log.txt ::  
+PASS: grep -qE result: برنامج الصباح .*groups=\[lang:ar ci-out/ai_log.txt
 PASS: instrumental fixture has no language
 PASS: python3 ci/ui.py exists text:English 10
-FAIL: python3 ci/ui.py exists text:Arabic 5 :: NOT FOUND: text:Arabic 
+PASS: python3 ci/ui.py exists text:Arabic 5
 PASS: python3 ci/ui.py exists text:All songs analyzed 5
-FAIL: python3 ci/ui.py exists text:برنامج الصباح 5 :: NOT FOUND: text:برنامج الصباح 
+PASS: python3 ci/ui.py exists text:برنامج الصباح 5
 PASS: Arabic group has no English song
-FAIL: python3 ci/ui.py exists text:Arabic 5 :: NOT FOUND: text:Arabic 
+PASS: python3 ci/ui.py exists text:Arabic 5
 == AI: find songs similar to an example
-FAIL: python3 ci/ui.py exists text:Songs like these 5 :: NOT FOUND: text:Songs like these 
-FAIL: python3 ci/ui.py exists text:Morning Show 5 :: NOT FOUND: text:Morning Show 
-FAIL: python3 ci/ui.py exists text:Save as playlist 5 :: NOT FOUND: text:Save as playlist 
+PASS: python3 ci/ui.py exists text:Songs like these 5
+PASS: python3 ci/ui.py exists text:Morning Show 5
+PASS: python3 ci/ui.py exists text:Save as playlist 5
 == crash check
 PASS: no crashes / ANRs
-FAILURES: 7
+FAILURES: 0
