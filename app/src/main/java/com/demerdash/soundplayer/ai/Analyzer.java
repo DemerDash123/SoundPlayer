@@ -17,6 +17,10 @@ public final class Analyzer {
     private static final long PIECE_MS = 10000;
     private static final int MAX_VOICE_FRAMES = 30;
     private static final int MIN_VOICE_FRAMES = 4;
+    /** A frame counts as "voice" (YAMNet speech/singing score); voices under music often score only 0.2-0.4. */
+    private static final float VOICED = 0.2f;
+    /** Frames given to Whisper. */
+    private static final float WHISPER_VOICE = 0.15f;
 
     private final Context ctx;
     private final Yamnet yamnet;
@@ -80,7 +84,7 @@ public final class Analyzer {
         for (int i = 0; i < n; i++) {
             float[] s = frameScores.get(i);
             voice[i] = AiGroups.voice(s);
-            if (voice[i] >= 0.3f) voiced++;
+            if (voice[i] >= VOICED) voiced++;
             if (AiGroups.talking(s)) talk++;
         }
         r.vocal = voiced / (float) n;
@@ -88,7 +92,7 @@ public final class Analyzer {
 
         if (whisper != null) {
             List<Integer> idx = new ArrayList<>();
-            for (int i = 0; i < n; i++) if (voice[i] >= 0.25f) idx.add(i);
+            for (int i = 0; i < n; i++) if (voice[i] >= WHISPER_VOICE) idx.add(i);
             if (idx.size() >= MIN_VOICE_FRAMES) {
                 Collections.sort(idx, new Comparator<Integer>() {
                     @Override

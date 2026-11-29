@@ -35,7 +35,8 @@ public class AiGroupsTest {
     @Test
     public void languageNeedsVoiceAndConfidence() {
         assertEquals("ar", AiGroups.language(rec(1, 0.6f, "ar", 0.8f)));
-        assertNull(AiGroups.language(rec(2, 0.05f, "ar", 0.9f)));
+        assertEquals("ar", AiGroups.language(rec(2, 0.05f, "ar", 0.9f)));
+        assertEquals("vocals", AiGroups.sound(rec(2, 0.05f, "ar", 0.9f)));
         assertNull(AiGroups.language(rec(3, 0.6f, "ar", 0.2f)));
         assertNull(AiGroups.language(rec(4, 0.6f, null, 0f)));
     }

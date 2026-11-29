@@ -306,6 +306,7 @@ $UI tap "text:Save as playlist"; sleep 1
 $UI tap "text:CREATE" 3 || $UI tap "text:Create" 3; sleep 2
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2
 $UI tap "text:Playlists"; sleep 2
 shot ai_saved_playlist
 check $UI exists "text:Arabic" 5

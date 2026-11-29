@@ -32,8 +32,7 @@ jobs:
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }
           cmake -S app/src/main/cpp -B /tmp/aihost -DCMAKE_BUILD_TYPE=Release > /dev/null
           cmake --build /tmp/aihost --target soundai_selftest -j4 > /dev/null
-          for f in ci/ai-fixtures/* ci/ai-candidates/*; do
-            [ -f "$f" ] || continue
+          for f in ci/ai-fixtures/*; do
             ffmpeg -v error -y -i "$f" -ac 1 -ar 16000 -f f32le /tmp/a.f32
             echo "$(basename "$f"): $(/tmp/aihost/soundai_selftest app/src/main/assets/whisper-tiny.bin /tmp/a.f32 | tr '\n' ' ')" | tee -a ci-build/selftest.txt
           done

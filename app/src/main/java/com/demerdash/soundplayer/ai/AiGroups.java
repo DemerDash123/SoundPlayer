@@ -17,7 +17,7 @@ public final class AiGroups {
     public static final String MOOD = "mood:";
     public static final String SOUND = "sound:";
 
-    public static final float MIN_VOCAL = 0.12f;
+    public static final float MIN_VOCAL = 0.08f;
     public static final float MIN_LANG_PROB = 0.40f;
     static final float MIN_STYLE = 0.035f;
     static final float MIN_MOOD = 0.04f;
@@ -71,14 +71,15 @@ public final class AiGroups {
         return s[SPEECH] >= 0.5f && s[SPEECH] > s[SINGING] * 1.5f && s[MUSIC] < 0.45f;
     }
 
+    /** Whisper only runs when enough frames contain a voice, so a confident answer is trusted. */
     public static String language(AiRecord r) {
-        if (r == null || r.vocal < MIN_VOCAL || r.topLang() == null || r.topLangProb() < MIN_LANG_PROB) return null;
+        if (r == null || r.topLang() == null || r.topLangProb() < MIN_LANG_PROB) return null;
         return r.topLang();
     }
 
     public static String sound(AiRecord r) {
         if (r == null || r.frames == 0 || r.scores == null) return null;
-        if (r.vocal < MIN_VOCAL) return "instrumental";
+        if (r.vocal < MIN_VOCAL && language(r) == null) return "instrumental";
         if (r.speech >= 0.5f) return "speech";
         return "vocals";
     }
