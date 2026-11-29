@@ -189,6 +189,14 @@ adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 3
 shot resumed
 
 combo() { if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then adb shell input keycombination ${1:-24} ${2:-25}; else adb shell input keyevent ${1:-24} ${2:-25}; fi; }
+# Physical volume buttons (emulator hardware events reach accessibility services; shell-injected keys don't)
+hwcombo() {
+  adb emu event send EV_KEY:KEY_VOLUMEUP:1 EV_SYN:SYN_REPORT:0 > /dev/null
+  adb emu event send EV_KEY:KEY_VOLUMEDOWN:1 EV_SYN:SYN_REPORT:0 > /dev/null
+  sleep 0.15
+  adb emu event send EV_KEY:KEY_VOLUMEDOWN:0 EV_SYN:SYN_REPORT:0 > /dev/null
+  adb emu event send EV_KEY:KEY_VOLUMEUP:0 EV_SYN:SYN_REPORT:0 > /dev/null
+}
 shuffle_state() { adb shell dumpsys media_session | grep -oE "Shuffle (on|off)" | head -1; }
 vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE "volume is [0-9]+" | head -1; }
 
@@ -210,10 +218,11 @@ adb shell settings put secure accessibility_enabled 1
 sleep 5
 adb shell dumpsys accessibility | grep -i -A2 "soundplayer" | head -8 | tee -a "$OUT/summary.txt"
 adb shell input keyevent KEYCODE_HOME; sleep 2
-combo 24 25; sleep 2
-echo "state after combo on home screen: $(state)" | tee -a "$OUT/summary.txt"
+V1=$(vol)
+hwcombo; sleep 2
+echo "state after physical Vol+/Vol- on home screen: $(state) ($V1 -> $(vol))" | tee -a "$OUT/summary.txt"
 check test "$(state)" = "2"
-combo 24 25; sleep 2
+hwcombo; sleep 2
 check test "$(state)" = "3"
 adb shell settings put secure enabled_accessibility_services '""'
 
