@@ -1,11 +1,11 @@
 --------- beginning of system
 --------- beginning of main
-11-29 12:26:59.997  8632  9476 I SoundAI : whisper model loaded (32152673 bytes)
-11-29 12:26:59.997  8632  9476 I SoundAI : models: yamnet=true whisper=true in 304 ms
-11-29 12:27:27.817  8632  9476 I SoundAI : result: Aurora Lights | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.95),Telephone(0.38),Busy signal(0.24),Dial tone(0.19),Alarm(0.08),Chirp tone(0.02) | 27817 ms
+11-29 12:44:55.055  8840  9788 I SoundAI : whisper model loaded (32152673 bytes)
+11-29 12:44:55.055  8840  9788 I SoundAI : models: yamnet=true whisper=true in 143 ms
+11-29 12:45:21.748  8840  9788 I SoundAI : result: Aurora Lights | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.95),Telephone(0.38),Busy signal(0.24),Dial tone(0.19),Alarm(0.08),Chirp tone(0.02) | 26691 ms
 --------- beginning of kernel
-11-29 12:27:53.165  8632  9476 I SoundAI : result: Desert Wind | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(1.00),Harmonic(0.02),Chirp tone(0.01),Musical instrument(0.00),Music(0.00),Synthesizer(0.00) | 25346 ms
-11-29 12:28:16.670  8632  9476 I SoundAI : result: Morning Show | frames=40 vocal=0.15 speech=0.50 lang=en(0.94),sv(0.01),th(0.01) groups=[lang:en, sound:speech] top=Music(0.27),Speech(0.12),Synthesizer(0.10),Keyboard (musical)(0.08),Sine wave(0.07),Electric piano(0.03) | 23503 ms
-11-29 12:28:42.026  8632  9476 I SoundAI : result: برنامج الصباح | frames=40 vocal=0.17 speech=0.29 lang=ar(0.98),en(0.01),fr(0.01) groups=[lang:ar, sound:vocals] top=Music(0.24),Speech(0.13),Synthesizer(0.10),Keyboard (musical)(0.10),Sine wave(0.07),Musical instrument(0.04) | 25354 ms
-11-29 12:29:06.313  8632  9476 I SoundAI : result: ليالي مسقط | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.98),Telephone(0.04),Dial tone(0.02),Busy signal(0.01),Alarm(0.01),Harmonic(0.00) | 24285 ms
-11-29 12:29:06.314  8632  9476 I SoundAI : analysis done: 5/5 in 126 s
+11-29 12:45:48.541  8840  9788 I SoundAI : result: Desert Wind | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(1.00),Harmonic(0.02),Chirp tone(0.01),Musical instrument(0.00),Music(0.00),Synthesizer(0.00) | 26791 ms
+11-29 12:46:10.666  8840  9788 I SoundAI : result: Morning Show | frames=40 vocal=0.15 speech=0.50 lang=en(0.94),sv(0.01),th(0.01) groups=[lang:en, sound:speech] top=Music(0.27),Speech(0.12),Synthesizer(0.10),Keyboard (musical)(0.08),Sine wave(0.07),Electric piano(0.03) | 22123 ms
+11-29 12:46:33.506  8840  9788 I SoundAI : result: برنامج الصباح | frames=40 vocal=0.17 speech=0.29 lang=ar(0.98),en(0.01),fr(0.01) groups=[lang:ar, sound:vocals] top=Music(0.24),Speech(0.13),Synthesizer(0.10),Keyboard (musical)(0.10),Sine wave(0.07),Musical instrument(0.04) | 22839 ms
+11-29 12:46:59.268  8840  9788 I SoundAI : result: ليالي مسقط | frames=40 vocal=0.00 speech=0.00 lang=none groups=[sound:instrumental] top=Sine wave(0.98),Telephone(0.04),Dial tone(0.02),Busy signal(0.01),Alarm(0.01),Harmonic(0.00) | 25758 ms
+11-29 12:46:59.269  8840  9788 I SoundAI : analysis done: 5/5 in 124 s
