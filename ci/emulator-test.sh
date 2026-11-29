@@ -268,12 +268,64 @@ if $UI exists "text:Green Valley" 2 > /dev/null; then fail "Green Valley still l
 check $UI exists "text:Aurora Lights" 5
 check $UI exists "text:3 songs" 5
 
+log "AI smart playlists (on-device YAMNet + Whisper)"
+adb shell mkdir -p /sdcard/Music/AiTest
+for f in ci/ai-fixtures/*; do
+  adb push "$f" "/sdcard/Music/AiTest/" > /dev/null
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Music/AiTest/$(basename "$f" | sed 's/ /%20/g')" > /dev/null 2>&1
+done
+adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null 2>&1
+sleep 8
+$UI tap "text:Songs"; sleep 2
+check $UI exists "text:Morning Show" 15
+$UI tap "text:Playlists"; sleep 2
+check $UI exists "text:Smart playlists (AI)" 5
+$UI tap "text:Smart playlists (AI)"; sleep 2
+shot ai_start
+check $UI exists "text:Analyze my music" 5
+$UI tap "text:Analyze my music"; sleep 3
+shot ai_running
+for i in $(seq 1 150); do adb logcat -d -s SoundAI:I | grep -q "analysis done" && break; sleep 2; done
+adb logcat -d -s SoundAI:* > "$OUT/ai_log.txt"
+cat "$OUT/ai_log.txt" | tee -a "$OUT/summary.txt"
+check grep -qE "analysis done: ([0-9]+)/\1 " "$OUT/ai_log.txt"
+check grep -q "models: yamnet=true whisper=true" "$OUT/ai_log.txt"
+check grep -qE "result: Morning Show .*groups=\[lang:en" "$OUT/ai_log.txt"
+check grep -qE "result: برنامج الصباح .*groups=\[lang:ar" "$OUT/ai_log.txt"
+if grep -E "result: Aurora Lights " "$OUT/ai_log.txt" | grep -q "lang:"; then echo "INFO: instrumental fixture got a language" | tee -a "$OUT/summary.txt"; else pass "instrumental fixture has no language"; fi
+sleep 2
+shot ai_groups
+check $UI exists "text:English" 10
+check $UI exists "text:Arabic" 5
+check $UI exists "text:All songs analyzed" 5
+$UI tap "text:Arabic"; sleep 2
+shot ai_arabic_list
+check $UI exists "text:برنامج الصباح" 5
+if $UI exists "text:Morning Show" 2 > /dev/null; then fail "English song in the Arabic group"; else pass "Arabic group has no English song"; fi
+$UI tap "text:Save as playlist"; sleep 1
+$UI tap "text:CREATE" 3 || $UI tap "text:Create" 3; sleep 2
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell input keyevent KEYCODE_BACK; sleep 1
+$UI tap "text:Playlists"; sleep 2
+shot ai_saved_playlist
+check $UI exists "text:Arabic" 5
+log "AI: find songs similar to an example"
+$UI tap "text:Songs"; sleep 1
+$UI longtap "text:Morning Show" && sleep 1
+$UI tap "id:sel_more" && sleep 1
+$UI tap "text:Find similar songs" && sleep 3
+shot ai_similar
+check $UI exists "text:Songs like these" 5
+check $UI exists "text:Morning Show" 5
+check $UI exists "text:Save as playlist" 5
+adb shell input keyevent KEYCODE_BACK; sleep 1
+
 log "crash check"
 adb logcat -d > "$OUT/logcat.txt"
 grep -E "FATAL EXCEPTION|ANR in $PKG|AndroidRuntime" "$OUT/logcat.txt" > "$OUT/crashes.txt"
 if grep -q "$PKG" "$OUT/crashes.txt" || grep -q "FATAL EXCEPTION" "$OUT/crashes.txt"; then fail "app crashed (see crashes.txt)"; cat "$OUT/crashes.txt"; else pass "no crashes / ANRs"; fi
 adb shell run-as $PKG cat files/last_crash.txt > "$OUT/last_crash.txt" 2>/dev/null
-grep -iE "soundplayer|MediaPlayer|PlaybackService|Effects|VolumeCombo|VolumeKeyService" "$OUT/logcat.txt" | grep -vE "^\s*$" | tail -200 > "$OUT/app_log.txt"
+grep -iE "soundplayer|SoundAI|MediaPlayer|PlaybackService|Effects|VolumeCombo|VolumeKeyService" "$OUT/logcat.txt" | grep -vE "^\s*$" | tail -200 > "$OUT/app_log.txt"
 
 echo "FAILURES: $FAILS" | tee -a "$OUT/summary.txt"
 exit $FAILS

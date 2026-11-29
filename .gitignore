@@ -17,3 +17,7 @@ keystore.properties
 *.iml
 .DS_Store
 captures/
+# On-device AI downloads (scripts/get-ai.sh)
+app/src/main/cpp/whisper.cpp/
+app/src/main/assets/yamnet.tflite
+app/src/main/assets/whisper-tiny.bin

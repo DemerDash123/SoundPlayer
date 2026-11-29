@@ -200,6 +200,7 @@ public final class SelectionController {
         m.add(Menu.NONE, 3, 3, R.string.menu_add_to_queue).setIcon(R.drawable.ic_queue);
         m.add(Menu.NONE, 4, 4, R.string.menu_add_favorite).setIcon(R.drawable.ic_favorite_border);
         m.add(Menu.NONE, 5, 5, R.string.menu_share).setIcon(R.drawable.ic_share);
+        m.add(Menu.NONE, 6, 6, R.string.ai_find_similar).setIcon(R.drawable.ic_ai);
         ColorStateList tint = ColorStateList.valueOf(ThemeUtil.color(activity, R.attr.spTextDim));
         for (int i = 0; i < m.size(); i++) m.getItem(i).setIconTintList(tint);
         if (Build.VERSION.SDK_INT >= 29) p.setForceShowIcon(true);
@@ -225,6 +226,12 @@ public final class SelectionController {
                         com.demerdash.soundplayer.data.PlaylistStore store = com.demerdash.soundplayer.data.PlaylistStore.get(activity);
                         for (Song s : songs) if (!s.isExternal() && !store.isFavorite(s.id)) store.toggleFavorite(s.id);
                         Toast.makeText(activity, R.string.added_to_favorites, Toast.LENGTH_SHORT).show();
+                        break;
+                    }
+                    case 6: {
+                        long[] ids = new long[songs.size()];
+                        for (int i = 0; i < ids.length; i++) ids[i] = songs.get(i).id;
+                        activity.startActivity(com.demerdash.soundplayer.DetailActivity.aiSimilar(activity, ids));
                         break;
                     }
                     default:

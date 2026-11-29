@@ -115,7 +115,7 @@ public final class Dialogs {
 
     private static final int M_PLAY_NEXT = 1, M_QUEUE = 2, M_PLAYLIST = 3, M_ALBUM = 4, M_ARTIST = 5, M_SHARE = 6,
             M_RINGTONE = 7, M_INFO = 8, M_DELETE = 9, M_REMOVE_PL = 10, M_UP = 11, M_DOWN = 12, M_FAV = 13,
-            M_PLAY = 14, M_SHUFFLE = 15, M_RENAME = 16, M_DELETE_PL = 17, M_EXPORT = 18;
+            M_PLAY = 14, M_SHUFFLE = 15, M_RENAME = 16, M_DELETE_PL = 17, M_EXPORT = 18, M_SIMILAR = 19;
 
     private static MenuItem add(Menu m, int id, int title, int icon, Context c) {
         MenuItem it = m.add(Menu.NONE, id, id, title);
@@ -157,6 +157,7 @@ public final class Dialogs {
         }
         add(m, M_SHARE, R.string.menu_share, R.drawable.ic_share, a);
         if (!s.isExternal()) add(m, M_RINGTONE, R.string.menu_ringtone, R.drawable.ic_ringtone, a);
+        if (!s.isExternal()) add(m, M_SIMILAR, R.string.ai_find_similar, R.drawable.ic_ai, a);
         add(m, M_INFO, R.string.menu_info, R.drawable.ic_info, a);
         if (!s.isExternal()) add(m, M_DELETE, R.string.menu_delete, R.drawable.ic_delete, a);
         forceIcons(p);
@@ -213,6 +214,9 @@ public final class Dialogs {
                         return true;
                     case M_INFO:
                         songInfo(a, s);
+                        return true;
+                    case M_SIMILAR:
+                        a.startActivity(DetailActivity.aiSimilar(a, new long[]{s.id}));
                         return true;
                     case M_DELETE:
                         confirmDelete(a, one);
@@ -345,7 +349,11 @@ public final class Dialogs {
     }
 
     public static void createPlaylist(final BaseActivity a, final List<Song> songs, final Runnable after) {
-        final EditText e = nameField(a, null);
+        createPlaylist(a, songs, after, null);
+    }
+
+    public static void createPlaylist(final BaseActivity a, final List<Song> songs, final Runnable after, String suggestedName) {
+        final EditText e = nameField(a, suggestedName);
         AlertDialog d = new AlertDialog.Builder(a)
                 .setTitle(R.string.new_playlist)
                 .setView(padded(a, e))

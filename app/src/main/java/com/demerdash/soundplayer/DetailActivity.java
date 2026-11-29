@@ -41,6 +41,20 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
     public static final int TYPE_RECENT_ADDED = 6;
     public static final int TYPE_RECENT_PLAYED = 7;
     public static final int TYPE_MOST_PLAYED = 8;
+    /** Songs the on-device AI put in one group (language, style, mood or sound). */
+    public static final int TYPE_AI_GROUP = 9;
+    /** Songs that sound like a few example songs. */
+    public static final int TYPE_AI_SIMILAR = 10;
+    private static final long ID_SAVE = -21;
+    private static final long ID_LIMIT = -22;
+
+    public static Intent aiGroup(Context c, String key) {
+        return new Intent(c, DetailActivity.class).putExtra("type", TYPE_AI_GROUP).putExtra("key", key);
+    }
+
+    public static Intent aiSimilar(Context c, long[] seeds) {
+        return new Intent(c, DetailActivity.class).putExtra("type", TYPE_AI_SIMILAR).putExtra("seeds", seeds);
+    }
 
     public static Intent album(Context c, long id) {
         return new Intent(c, DetailActivity.class).putExtra("type", TYPE_ALBUM).putExtra("id", id);
@@ -92,6 +106,9 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
     private List<Song> songs = new ArrayList<>();
     private final List<Integer> playlistIndex = new ArrayList<>();
     private Playlist userPlaylist;
+    private String aiKey;
+    private long[] seeds;
+    private int similarLimit = 50;
 
     private final Runnable reload = new Runnable() {
         @Override
@@ -107,6 +124,8 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
         type = getIntent().getIntExtra("type", TYPE_ALBUM);
         id = getIntent().getLongExtra("id", 0);
         path = getIntent().getStringExtra("path");
+        aiKey = getIntent().getStringExtra("key");
+        seeds = getIntent().getLongArrayExtra("seeds");
         library = MusicLibrary.get(this);
         store = PlaylistStore.get(this);
 
@@ -304,6 +323,27 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
                 }
                 break;
             }
+            case TYPE_AI_GROUP:
+            case TYPE_AI_SIMILAR: {
+                List<Song> all = library.songs();
+                com.demerdash.soundplayer.ai.AiIndex ai = com.demerdash.soundplayer.ai.AiIndex.get(this);
+                if (type == TYPE_AI_GROUP) {
+                    List<Song> g = ai.groups(all).get(aiKey);
+                    songs = g != null ? new ArrayList<>(g) : new ArrayList<Song>();
+                    title = com.demerdash.soundplayer.ai.AiNames.title(this, aiKey);
+                    icon.setImageResource(com.demerdash.soundplayer.ai.AiNames.icon(aiKey));
+                } else {
+                    List<Long> seedList = new ArrayList<>();
+                    if (seeds != null) for (long sd : seeds) seedList.add(sd);
+                    songs = library.songsFor(ai.similar(seedList, similarLimit, all));
+                    title = getString(R.string.ai_similar_list);
+                    icon.setImageResource(R.drawable.ic_ai);
+                }
+                sub = countText(songs) + "\n" + getString(R.string.ai_found_by);
+                artView.setImageDrawable(new PlaceholderDrawable((aiKey != null ? aiKey.hashCode() : 4242L) * 31L));
+                icon.setVisibility(View.VISIBLE);
+                break;
+            }
             default: {
                 songs = smartSongs(this, type);
                 int iconRes;
@@ -339,6 +379,13 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
         header.findViewById(R.id.detail_shuffle).setEnabled(!songs.isEmpty());
 
         List<Row> rows = new ArrayList<>();
+        if ((type == TYPE_AI_GROUP || type == TYPE_AI_SIMILAR) && !songs.isEmpty()) {
+            rows.add(Row.action(ID_SAVE, R.drawable.ic_playlist_add, getString(R.string.ai_save_playlist), null));
+            if (type == TYPE_AI_SIMILAR) {
+                rows.add(Row.action(ID_LIMIT, R.drawable.ic_tune, getString(R.string.ai_how_many),
+                        getResources().getQuantityString(R.plurals.songs_count, similarLimit, similarLimit)));
+            }
+        }
         for (int i = 0; i < songs.size(); i++) {
             Song s = songs.get(i);
             Row r = new Row(Row.SONG, s);
@@ -366,6 +413,29 @@ public final class DetailActivity extends BaseActivity implements RowAdapter.Cal
 
     @Override
     public void onRowClick(Row row, int position) {
+        if (row.type == Row.ACTION && row.id == ID_SAVE) {
+            String name = type == TYPE_AI_GROUP ? com.demerdash.soundplayer.ai.AiNames.title(this, aiKey)
+                    : getString(R.string.ai_similar_list);
+            Dialogs.createPlaylist(this, songs, null, name);
+            return;
+        }
+        if (row.type == Row.ACTION && row.id == ID_LIMIT) {
+            final int[] opts = {25, 50, 100, 200};
+            String[] labels = new String[opts.length];
+            int sel = 1;
+            for (int i = 0; i < opts.length; i++) {
+                labels[i] = getResources().getQuantityString(R.plurals.songs_count, opts[i], opts[i]);
+                if (opts[i] == similarLimit) sel = i;
+            }
+            Dialogs.choose(this, getString(R.string.ai_how_many), labels, sel, new Dialogs.Choice() {
+                @Override
+                public void onChosen(int index) {
+                    similarLimit = opts[index];
+                    load();
+                }
+            });
+            return;
+        }
         if (row.type != Row.SONG || service == null) return;
         service.playSongs(songs, row.songIndex, false);
     }

@@ -22,10 +22,35 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Get the on-device AI (whisper.cpp source + YAMNet and Whisper-tiny models)
+        run: bash scripts/get-ai.sh
+
+      - name: Host self-test of language detection on the test fixtures
+        continue-on-error: true
+        run: |
+          mkdir -p ci-build
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          cmake -S app/src/main/cpp -B /tmp/aihost -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build /tmp/aihost --target soundai_selftest -j4 > /dev/null
+          for f in ci/ai-fixtures/*; do
+            ffmpeg -v error -y -i "$f" -ac 1 -ar 16000 -f f32le /tmp/a.f32
+            echo "$(basename "$f"): $(/tmp/aihost/soundai_selftest app/src/main/assets/whisper-tiny.bin /tmp/a.f32 | tr '\n' ' ')" | tee -a ci-build/selftest.txt
+          done
+          grep "Morning Show" ci-build/selftest.txt | grep -q ": en " && grep "Arabic Talk" ci-build/selftest.txt | grep -q ": ar "
+
       - name: Gradle build, unit tests and lint
         run: ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest lintDebug
 
-      - name: Gradle-free build (build.sh, same toolchain as the release APK)
+      - name: Sign a test copy of the release APK (debug key) for the emulator tests
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          cp app/build/outputs/apk/release/app-release-unsigned.apk SoundPlayer-release-unsigned.apk
+          $BT/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey \
+            --out SoundPlayer-ci.apk SoundPlayer-release-unsigned.apk
+          unzip -l SoundPlayer-ci.apk | grep -E "\.so|assets/" | tee ci-build/apk-contents.txt
+          ls -la SoundPlayer-*.apk | tee -a ci-build/apk-contents.txt
+
+      - name: Gradle-free build (build.sh, no AI engine)
         run: |
           for i in 1 2 3; do
             sudo apt-get update -qq && sudo apt-get install -y -qq aapt dalvik-exchange zipalign apksigner > /dev/null && break
@@ -33,22 +58,36 @@ jobs:
           done
           JAR=$(ls -d $ANDROID_HOME/platforms/android-3[4-9]/android.jar | head -1)
           echo "Using $JAR"
+          mv app/src/main/assets/yamnet.tflite app/src/main/assets/whisper-tiny.bin /tmp/
           ANDROID_JAR=$JAR ./build.sh
-          cp build-local/SoundPlayer-*.apk SoundPlayer-ci.apk
+          mv /tmp/yamnet.tflite /tmp/whisper-tiny.bin app/src/main/assets/
+
+      - name: Publish the unsigned release APK to the ci-build branch
+        if: github.event_name == 'push'
+        run: |
+          cp SoundPlayer-release-unsigned.apk ci-build/
+          echo "${GITHUB_SHA}" > ci-build/commit.txt
+          cd ci-build
+          git init -q -b ci-build
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-build
 
       - uses: actions/upload-artifact@v4
         with:
           name: apks
           path: |
             SoundPlayer-ci.apk
-            app/build/outputs/apk/debug/*.apk
+            SoundPlayer-release-unsigned.apk
             app/build/reports/
           if-no-files-found: warn
 
   emulator-test:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:

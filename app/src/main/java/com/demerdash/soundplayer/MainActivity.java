@@ -59,6 +59,7 @@ public final class MainActivity extends BaseActivity implements MusicLibrary.Lis
 
     private static final long ID_SHUFFLE = -10;
     private static final long ID_NEW_PLAYLIST = -11;
+    private static final long ID_SMART_AI = -12;
 
     private MusicLibrary library;
     private PlaylistStore store;
@@ -588,6 +589,7 @@ public final class MainActivity extends BaseActivity implements MusicLibrary.Lis
 
     private void buildPlaylistRows(List<Row> rows) {
         rows.add(Row.action(ID_NEW_PLAYLIST, R.drawable.ic_add, getString(R.string.new_playlist), null));
+        rows.add(Row.action(ID_SMART_AI, R.drawable.ic_ai, getString(R.string.ai_title), getString(R.string.ai_entry_sub)));
         int favs = library.songsFor(store.favorites()).size();
         rows.add(smartRow(DetailActivity.TYPE_FAVORITES, R.drawable.ic_favorite, R.string.favorites, countSongs(favs)));
         rows.add(smartRow(DetailActivity.TYPE_RECENT_ADDED, R.drawable.ic_new, R.string.recently_added,
@@ -699,6 +701,8 @@ public final class MainActivity extends BaseActivity implements MusicLibrary.Lis
                     if (service != null && !visibleSongs.isEmpty()) service.playSongs(visibleSongs, -1, true);
                 } else if (r.id == ID_NEW_PLAYLIST) {
                     Dialogs.createPlaylist(this, null, refreshRunnable);
+                } else if (r.id == ID_SMART_AI) {
+                    startActivity(new Intent(this, SmartActivity.class));
                 }
                 break;
             case Row.SONG:

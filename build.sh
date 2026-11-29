@@ -29,14 +29,18 @@ sed -e "0,/<manifest /s//<manifest package=\"$PKG\" android:versionCode=\"$VERSI
 
 echo "[1/5] aapt: compiling resources (v$VERSION_NAME, minSdk $MIN_SDK, targetSdk $TARGET_SDK)"
 aapt package -f -m --no-version-vectors \
-    -J "$OUT/gen" -M "$OUT/AndroidManifest.xml" -S "$APP/res" -I "$ANDROID_JAR" \
+    -J "$OUT/gen" -M "$OUT/AndroidManifest.xml" -S "$APP/res" -A "$APP/assets" -I "$ANDROID_JAR" -0 tflite -0 bin \
     --min-sdk-version "$MIN_SDK" --target-sdk-version "$TARGET_SDK" \
     -F "$OUT/resources.apk"
 
 echo "[2/5] javac"
+# TensorFlow Lite is a Gradle dependency; here only compile-time stubs are used, so this APK has no AI engine
+# (the app shows that the AI is not included). Use Gradle for the full build.
+mkdir -p "$OUT/stubs"
+javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -d "$OUT/stubs" $(find ci/stubs -name '*.java') 2>&1 | quiet
 find "$APP/java" "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
 javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options \
-    -bootclasspath "$ANDROID_JAR" -d "$OUT/classes" @"$OUT/sources.txt" 2>&1 | quiet
+    -bootclasspath "$ANDROID_JAR" -cp "$OUT/stubs" -d "$OUT/classes" @"$OUT/sources.txt" 2>&1 | quiet
 
 echo "[3/5] dx"
 "$DX" --dex --min-sdk-version="$MIN_SDK" --output="$OUT/classes.dex" "$OUT/classes" 2>&1 | quiet
