@@ -278,6 +278,10 @@ adb shell content call --uri content://media --method scan_volume --arg external
 sleep 8
 $UI tap "text:Songs"; sleep 2
 check $UI exists "text:Morning Show" 15
+# repeat all, so the music is still playing when the (slow on emulators) analysis ends
+$UI tap "id:mini_title"; sleep 2
+$UI tap "id:np_repeat"; sleep 1
+adb shell input keyevent KEYCODE_BACK; sleep 1
 $UI tap "text:Playlists"; sleep 2
 check $UI exists "text:Smart playlists (AI)" 5
 $UI tap "text:Smart playlists (AI)"; sleep 2

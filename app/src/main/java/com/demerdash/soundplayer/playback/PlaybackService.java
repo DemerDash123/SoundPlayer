@@ -145,6 +145,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     private PowerManager.WakeLock cpuLock;
     /** Last position the current song reached, to continue there if the media server crashes. */
     private long lastGoodPos;
+    private long lastGoodAt;
     private long retrySongId = -1;
     private int songRetries;
     private android.media.AudioDeviceCallback deviceCallback;
@@ -505,6 +506,8 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
                 player.seekTo((int) ms);
             } catch (Exception ignored) {
             }
+            lastGoodPos = ms;
+            lastGoodAt = SystemClock.elapsedRealtime();
         } else {
             pendingSeek = ms;
         }
@@ -847,6 +850,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
         playWhenReady = play;
         pendingSeek = startPos > 0 ? startPos : -1;
         lastGoodPos = Math.max(0, startPos);
+        lastGoodAt = 0;
         if (s.id != retrySongId) {
             retrySongId = s.id;
             songRetries = 0;
@@ -1000,9 +1004,28 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
      * The song was already playing (or paused) when the player failed, e.g. Android's media server restarted or the
      * audio output changed. Continue the same song where it was instead of skipping it.
      */
+    /** Remembers where the song is, plus when, so the position can be worked out even after the player died. */
+    private void rememberPosition() {
+        if (player != null && prepared) {
+            try {
+                lastGoodPos = player.getCurrentPosition();
+                lastGoodAt = SystemClock.elapsedRealtime();
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private long estimatedPosition() {
+        long p = Math.max(0, lastGoodPos);
+        if (isPlaying && lastGoodAt > 0) p += (long) ((SystemClock.elapsedRealtime() - lastGoodAt) * speed);
+        long d = queue.current() != null ? queue.current().duration : 0;
+        if (d > 2000 && p > d - 1000) p = d - 1000;
+        return p;
+    }
+
     private void recoverSameSong(int what) {
         final boolean wasPlaying = playWhenReady || isPlaying;
-        final long pos = Math.max(lastGoodPos, 0);
+        final long pos = estimatedPosition();
         songRetries++;
         Log.w(TAG, "recovering song after error " + what + " at " + pos + " ms (try " + songRetries + ")");
         releaseNext();
@@ -1149,6 +1172,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
             }
         }
         isPlaying = true;
+        rememberPosition();
         if (fade) fadeTo(1f, 350, null);
         registerNoisy();
         session.setActive(true);
@@ -1161,6 +1185,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     }
 
     private void pausePlayback(boolean transientLoss) {
+        rememberPosition();
         boolean wasPlaying = isPlaying;
         playWhenReady = false;
         isPlaying = false;
@@ -1285,12 +1310,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
         @Override
         public void run() {
             ticks++;
-            if (player != null && prepared) {
-                try {
-                    lastGoodPos = player.getCurrentPosition();
-                } catch (Exception ignored) {
-                }
-            }
+            rememberPosition();
             if (ticks % 15 == 0) saveState();
             handler.postDelayed(this, 1000);
         }
