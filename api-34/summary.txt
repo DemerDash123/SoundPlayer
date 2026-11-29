@@ -8,8 +8,8 @@ Starting: Intent { cmp=com.demerdash.soundplayer/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.demerdash.soundplayer/.MainActivity
-TotalTime: 974
-WaitTime: 1006
+TotalTime: 706
+WaitTime: 711
 Complete
 PASS: python3 ci/ui.py exists text:Aurora Lights 15
 PASS: python3 ci/ui.py exists text:ليالي مسقط 5
@@ -66,6 +66,14 @@ PASS: test 2 = 2
 PASS: test 3 = 3
 PASS: test volume is 5 = volume is 5
 == volume up + down from the home screen (accessibility service)
+     Bound services:{Service[label=SoundPlayer volume buttons, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=TYPE_ANNOUNCEMENT, notificationTimeout=1000, requestA11yBtn=false]}
+     Enabled services:{{com.demerdash.soundplayer/com.demerdash.soundplayer.playback.VolumeKeyService}}
+     Binding services:{}
+     Crashed services:{}
+--
+[com.demerdash.soundplayer][com.android.systemui][com.demerdash.soundplayer][com.android.launcher3][com.android.launcher3][com.android.inputmethod.latin][com.demerdash.soundplayer][com.android.launcher3]}]
+
+Window attributes:[{608=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 610=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}, 611=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 612=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 613=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 614=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 615=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 616=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 617=AccessibilityWindowAttributes{mAccessibilityWindowTitle=SoundPlayermLocales=[en_US]}}]
 state after combo on home screen: 3
 FAIL: test 3 = 2 ::  
 PASS: test 3 = 3
