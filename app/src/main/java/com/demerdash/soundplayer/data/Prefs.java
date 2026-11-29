@@ -97,7 +97,11 @@ public final class Prefs {
     }
 
     /** Volume Up + Volume Down together toggles play/pause. */
-    public static boolean volumeCombo(Context c) {
+    public static boolean resumeOnReconnect(Context c) {
+        return get(c).getBoolean("resume_reconnect", true);
+    }
+
+        public static boolean volumeCombo(Context c) {
         return get(c).getBoolean("volume_combo", true);
     }
 

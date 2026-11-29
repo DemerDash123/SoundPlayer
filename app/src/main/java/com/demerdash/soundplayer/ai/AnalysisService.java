@@ -30,7 +30,8 @@ public final class AnalysisService extends Service {
     private static final String ACTION_START = "com.demerdash.soundplayer.ai.START";
     private static final String ACTION_STOP = "com.demerdash.soundplayer.ai.STOP";
     private static final String CHANNEL = "ai";
-    private static final int NOTIF_ID = 7;
+    /** Must differ from the music notification (PlaybackService uses 7), or finishing the analysis removes it. */
+    private static final int NOTIF_ID = 1207;
 
     public static volatile boolean running;
     public static volatile int done;

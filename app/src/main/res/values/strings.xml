@@ -325,4 +325,9 @@
     <string name="ai_sound_instrumental">Instrumental (no voice)</string>
     <string name="ai_sound_vocals">With vocals</string>
     <string name="ai_sound_speech">Talk &amp; speech</string>
+    <string name="set_resume_reconnect">Resume when headphones reconnect</string>
+    <string name="set_resume_reconnect_summary">If Bluetooth or wired headphones disconnect for a moment, music pauses and continues when they come back (within 10 min)</string>
+    <string name="set_battery">Keep playing in the background</string>
+    <string name="set_battery_on">On – battery saver will not stop SoundPlayer</string>
+    <string name="set_battery_off">Off – Android may stop music to save battery. Tap to allow</string>
 </resources>

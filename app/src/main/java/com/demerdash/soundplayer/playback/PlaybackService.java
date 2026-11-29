@@ -139,6 +139,15 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     private boolean isPlaying;
     private boolean hasFocus;
     private boolean resumeOnFocusGain;
+    /** After headphones/Bluetooth disconnect: resume if they come back before this time (elapsedRealtime). */
+    private long resumeOnDeviceUntil;
+    /** CPU stays awake while music plays or is loading (also between songs, when no MediaPlayer holds a lock). */
+    private PowerManager.WakeLock cpuLock;
+    /** Last position the current song reached, to continue there if the media server crashes. */
+    private long lastGoodPos;
+    private long retrySongId = -1;
+    private int songRetries;
+    private android.media.AudioDeviceCallback deviceCallback;
     private boolean foreground;
     private boolean noisyRegistered;
     private boolean restored;
@@ -178,6 +187,9 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                 .build();
         sessionId = am.generateAudioSessionId();
+        cpuLock = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SoundPlayer:playback");
+        cpuLock.setReferenceCounted(false);
+        registerDeviceCallback();
         queue.setRepeat(Prefs.repeat(this));
         speed = Prefs.speed(this);
         pitch = Prefs.pitch(this);
@@ -287,6 +299,8 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
         abandonFocus();
         releaseNext();
         releasePlayer();
+        if (deviceCallback != null) am.unregisterAudioDeviceCallback(deviceCallback);
+        if (cpuLock.isHeld()) cpuLock.release();
         if (effects != null) effects.release();
         try {
             Intent fx = new Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION);
@@ -307,16 +321,22 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     private final Runnable idleStop = new Runnable() {
         @Override
         public void run() {
-            if (!isPlaying() && boundClients == 0) stopEverything();
+            if (!isPlaying() && !waitingToResume() && boundClients == 0) stopEverything();
         }
     };
 
     private void scheduleIdleStop() {
         handler.removeCallbacks(idleStop);
-        if (!isPlaying()) handler.postDelayed(idleStop, boundClients == 0 ? IDLE_STOP_MS : IDLE_STOP_MS * 4);
+        if (!isPlaying()) {
+            long delay = boundClients == 0 ? IDLE_STOP_MS : IDLE_STOP_MS * 4;
+            if (waitingToResume()) delay = Math.max(delay, resumeOnDeviceUntil - SystemClock.elapsedRealtime() + 1000);
+            handler.postDelayed(idleStop, delay);
+        }
     }
 
     private void stopEverything() {
+        resumeOnDeviceUntil = 0;
+        resumeOnFocusGain = false;
         pausePlayback(false);
         saveState();
         foreground = false;
@@ -437,6 +457,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     }
 
     public void toggle() {
+        resumeOnDeviceUntil = 0;
         if (isPlaying()) pausePlayback(false);
         else play();
     }
@@ -455,6 +476,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     }
 
     public void pause() {
+        resumeOnDeviceUntil = 0;
         pausePlayback(false);
     }
 
@@ -824,6 +846,11 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
         }
         playWhenReady = play;
         pendingSeek = startPos > 0 ? startPos : -1;
+        lastGoodPos = Math.max(0, startPos);
+        if (s.id != retrySongId) {
+            retrySongId = s.id;
+            songRetries = 0;
+        }
         MediaPlayer mp = createPlayer(s);
         if (mp == null) {
             handleError(s);
@@ -959,11 +986,36 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
                 releaseNext();
                 return true;
             }
-            if (mp == player) handleError(queue.current());
-            else releaseQuietly(mp);
+            if (mp == player) {
+                if (prepared && songRetries < 3 && queue.current() != null) recoverSameSong(what);
+                else handleError(queue.current());
+            } else {
+                releaseQuietly(mp);
+            }
             return true;
         }
     };
+
+    /**
+     * The song was already playing (or paused) when the player failed, e.g. Android's media server restarted or the
+     * audio output changed. Continue the same song where it was instead of skipping it.
+     */
+    private void recoverSameSong(int what) {
+        final boolean wasPlaying = playWhenReady || isPlaying;
+        final long pos = Math.max(lastGoodPos, 0);
+        songRetries++;
+        Log.w(TAG, "recovering song after error " + what + " at " + pos + " ms (try " + songRetries + ")");
+        releaseNext();
+        releasePlayer();
+        playWhenReady = wasPlaying;
+        updateWakeLock();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (player == null && queue.current() != null) openCurrent(wasPlaying, pos);
+            }
+        }, what == MediaPlayer.MEDIA_ERROR_SERVER_DIED ? 1500 : 400);
+    }
 
     private void handleError(Song bad) {
         boolean wanted = playWhenReady;
@@ -1071,6 +1123,8 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
             return;
         }
         playWhenReady = true;
+        resumeOnDeviceUntil = 0;
+        resumeOnFocusGain = false;
         handler.removeCallbacks(idleStop);
         cancelFade();
         if (Prefs.rewindOnResume(this) && pausedAt > 0 && SystemClock.elapsedRealtime() - pausedAt > 60000L) {
@@ -1231,6 +1285,12 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
         @Override
         public void run() {
             ticks++;
+            if (player != null && prepared) {
+                try {
+                    lastGoodPos = player.getCurrentPosition();
+                } catch (Exception ignored) {
+                }
+            }
             if (ticks % 15 == 0) saveState();
             handler.postDelayed(this, 1000);
         }
@@ -1295,9 +1355,90 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     private final BroadcastReceiver noisyReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) pausePlayback(false);
+            if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) onBecomingNoisy();
         }
     };
+
+    private void onBecomingNoisy() {
+        boolean was = isPlaying();
+        boolean wait = was && Prefs.resumeOnReconnect(this);
+        // Set before pausing so the service stays in the foreground while it waits.
+        if (wait) resumeOnDeviceUntil = SystemClock.elapsedRealtime() + RESUME_WINDOW_MS;
+        pausePlayback(false);
+        if (wait) {
+            Log.i(TAG, "headphones/Bluetooth disconnected: will resume if they reconnect within 10 min");
+            updateForeground();
+            scheduleIdleStop();
+            handler.removeCallbacks(resumeWindowEnd);
+            handler.postDelayed(resumeWindowEnd, RESUME_WINDOW_MS + 500);
+        }
+    }
+
+    private static final long RESUME_WINDOW_MS = 10 * 60 * 1000L;
+
+    private final Runnable resumeWindowEnd = new Runnable() {
+        @Override
+        public void run() {
+            if (!waitingToResume() && !isPlaying()) {
+                updateForeground();
+                scheduleIdleStop();
+            }
+        }
+    };
+
+    private boolean waitingToResume() {
+        return resumeOnFocusGain || (resumeOnDeviceUntil > 0 && SystemClock.elapsedRealtime() < resumeOnDeviceUntil);
+    }
+
+    private static boolean isHeadphones(android.media.AudioDeviceInfo d) {
+        if (!d.isSink()) return false;
+        switch (d.getType()) {
+            case android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP:
+            case android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET:
+            case android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES:
+            case android.media.AudioDeviceInfo.TYPE_USB_HEADSET:
+            case 26: // TYPE_BLE_HEADSET (API 31)
+            case 27: // TYPE_BLE_SPEAKER (API 31)
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void registerDeviceCallback() {
+        deviceCallback = new android.media.AudioDeviceCallback() {
+            @Override
+            public void onAudioDevicesAdded(android.media.AudioDeviceInfo[] added) {
+                if (!waitingToResume() || resumeOnDeviceUntil == 0 || isPlaying()) return;
+                for (android.media.AudioDeviceInfo d : added) {
+                    if (isHeadphones(d)) {
+                        Log.i(TAG, "headphones/Bluetooth back (" + d.getType() + "): resuming");
+                        resumeOnDeviceUntil = 0;
+                        // Give the new audio route a moment to settle.
+                        handler.postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (!isPlaying()) play();
+                            }
+                        }, 1200);
+                        return;
+                    }
+                }
+            }
+        };
+        try {
+            am.registerAudioDeviceCallback(deviceCallback, handler);
+        } catch (Exception e) {
+            deviceCallback = null;
+        }
+    }
+
+    private void updateWakeLock() {
+        if (cpuLock == null) return;
+        boolean want = isPlaying || playWhenReady;
+        if (want) cpuLock.acquire(4 * 3600 * 1000L);
+        else if (cpuLock.isHeld()) cpuLock.release();
+    }
 
     private void registerNoisy() {
         if (noisyRegistered) return;
@@ -1369,6 +1510,7 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
     }
 
     private void publishState() {
+        updateWakeLock();
         Song s = queue.current();
         PlaybackState.Builder b = new PlaybackState.Builder();
         long actions = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
@@ -1497,7 +1639,9 @@ public final class PlaybackService extends Service implements MusicLibrary.Liste
             return;
         }
         Notification n = buildNotification();
-        if (isPlaying()) {
+        // Stay a foreground service while paused only for a moment (phone call, Bluetooth reconnecting), so
+        // Android/Samsung battery savers don't kill the player before it can continue.
+        if (isPlaying() || waitingToResume()) {
             if (!foreground) {
                 try {
                     startService(new Intent(this, PlaybackService.class));

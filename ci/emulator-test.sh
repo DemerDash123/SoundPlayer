@@ -283,12 +283,19 @@ check $UI exists "text:Smart playlists (AI)" 5
 $UI tap "text:Smart playlists (AI)"; sleep 2
 shot ai_start
 check $UI exists "text:Analyze my music" 5
+adb shell input keyevent KEYCODE_MEDIA_PLAY; sleep 2
+echo "music before the analysis: state=$(state)" | tee -a "$OUT/summary.txt"
 $UI tap "text:Analyze my music"; sleep 3
 shot ai_running
 for i in $(seq 1 150); do adb logcat -d -s SoundAI:I | grep -q "analysis done" && break; sleep 2; done
 adb logcat -d -s SoundAI:* > "$OUT/ai_log.txt"
 cat "$OUT/ai_log.txt" | tee -a "$OUT/summary.txt"
 check grep -qE "analysis done: ([0-9]+)/\1 " "$OUT/ai_log.txt"
+sleep 3
+log "music keeps playing and keeps its notification after the AI analysis"
+check test "$(state)" = "3"
+check sh -c "adb shell dumpsys notification --noredact | grep -E 'pkg=$PKG.* id=7 ' | grep -q ."
+adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2
 check grep -q "models: yamnet=true whisper=true" "$OUT/ai_log.txt"
 check grep -qE "result: Morning Show .*groups=\[lang:en" "$OUT/ai_log.txt"
 check grep -qE "result: برنامج الصباح .*groups=\[lang:ar" "$OUT/ai_log.txt"
@@ -320,6 +327,33 @@ check $UI exists "text:Songs like these" 5
 check $UI exists "text:Morning Show" 5
 check $UI exists "text:Save as playlist" 5
 adb shell input keyevent KEYCODE_BACK; sleep 1
+
+log "playback robustness"
+pos() { adb shell dumpsys media_session | grep -m1 -oE "position=[0-9]+" | grep -oE "[0-9]+"; }
+wl() { adb shell dumpsys power | grep -c "SoundPlayer:playback"; }
+adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2
+$UI tap "text:Songs"; sleep 1
+$UI tap "text:Morning Show"; sleep 5
+check test "$(state)" = "3"
+echo "wake locks while playing: $(wl)" | tee -a "$OUT/summary.txt"
+check test "$(wl)" -ge 1
+M1=$(meta); P1=$(pos)
+MS=$(adb shell pidof mediaserver | tr -d '\r')
+if [ -n "$MS" ] && adb shell kill -9 $MS 2>/dev/null; then
+  sleep 8
+  M2=$(meta); P2=$(pos)
+  echo "media server killed: before [$M1 @ $P1] after [$M2 @ $P2] state=$(state)" | tee -a "$OUT/summary.txt"
+  adb logcat -d | grep -E "recovering song" | tail -3 | tee -a "$OUT/summary.txt"
+  check test "$(state)" = "3"
+  check test "$M1" = "$M2"
+  RP=$(adb logcat -d | grep -oE "recovering song after error [0-9-]+ at [0-9]+" | tail -1 | grep -oE "[0-9]+$")
+  check test "${RP:-0}" -ge 3000
+else
+  echo "INFO: cannot kill the media server here (no root)" | tee -a "$OUT/summary.txt"
+fi
+adb shell input keyevent KEYCODE_MEDIA_PAUSE; sleep 2
+echo "wake locks after pause: $(wl)" | tee -a "$OUT/summary.txt"
+check test "$(wl)" = "0"
 
 log "crash check"
 adb logcat -d > "$OUT/logcat.txt"

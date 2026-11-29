@@ -121,6 +121,31 @@ public final class SettingsActivity extends BaseActivity {
                                 .show();
                     }
                 });
+        toggle(R.drawable.ic_refresh, R.string.set_resume_reconnect, R.string.set_resume_reconnect_summary, "resume_reconnect",
+                Prefs.resumeOnReconnect(this));
+        android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+        final boolean unrestricted = pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
+        row(R.drawable.ic_lock, getString(R.string.set_battery),
+                getString(unrestricted ? R.string.set_battery_on : R.string.set_battery_off), null,
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        try {
+                            if (!unrestricted) {
+                                startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                        android.net.Uri.parse("package:" + getPackageName())));
+                            } else {
+                                startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+                            }
+                        } catch (Exception e) {
+                            try {
+                                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        android.net.Uri.parse("package:" + getPackageName())));
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    }
+                });
         row(R.drawable.ic_tune, getString(R.string.menu_equalizer), null, null, new View.OnClickListener() {
             @Override
             public void onClick(View v) {

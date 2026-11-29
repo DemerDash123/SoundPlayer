@@ -327,4 +327,9 @@
     <string name="ai_sound_instrumental">موسيقى بدون صوت</string>
     <string name="ai_sound_vocals">مع غناء</string>
     <string name="ai_sound_speech">كلام وحديث</string>
+    <string name="set_resume_reconnect">استئناف عند عودة السماعات</string>
+    <string name="set_resume_reconnect_summary">إذا انفصلت سماعة البلوتوث أو السلكية لحظة، تتوقف الموسيقى ثم تكمل عند عودتها (خلال 10 دقائق)</string>
+    <string name="set_battery">الاستمرار في التشغيل بالخلفية</string>
+    <string name="set_battery_on">مفعّل – موفّر البطارية لن يوقف SoundPlayer</string>
+    <string name="set_battery_off">معطّل – قد يوقف أندرويد الموسيقى لتوفير البطارية. اضغط للسماح</string>
 </resources>

@@ -21,8 +21,8 @@ android {
         applicationId 'com.demerdash.soundplayer'
         minSdk 26
         targetSdk 35
-        versionCode 5
-        versionName '1.4.0'
+        versionCode 6
+        versionName '1.4.1'
         ndk {
             // arm64-v8a: phones. x86_64: emulators (removed from the APK given to users).
             abiFilters 'arm64-v8a', 'x86_64'
