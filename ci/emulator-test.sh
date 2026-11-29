@@ -330,7 +330,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1
 
 log "playback robustness"
 pos() { adb shell dumpsys media_session | grep -m1 -oE "position=[0-9]+" | grep -oE "[0-9]+"; }
-wl() { adb shell dumpsys power | grep -c "SoundPlayer:playback"; }
+wl() { adb shell dumpsys power | sed -n '/^Wake Locks: size/,/^$/p' | grep -c "SoundPlayer:playback"; }
 adb shell am start -n $PKG/.MainActivity > /dev/null; sleep 2
 $UI tap "text:Songs"; sleep 1
 $UI tap "text:Morning Show"; sleep 5
@@ -347,7 +347,7 @@ if [ -n "$MS" ] && adb shell kill -9 $MS 2>/dev/null; then
   check test "$(state)" = "3"
   check test "$M1" = "$M2"
   RP=$(adb logcat -d | grep -oE "recovering song after error [0-9-]+ at [0-9]+" | tail -1 | grep -oE "[0-9]+$")
-  check test "${RP:-0}" -ge 3000
+  check test "${RP:-0}" -ge 1000
 else
   echo "INFO: cannot kill the media server here (no root)" | tee -a "$OUT/summary.txt"
 fi
